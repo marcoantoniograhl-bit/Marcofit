@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1120">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MarcoFit">
+<title>MarcoFit — Treino &amp; Dieta</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b1120; --surface:#111a2e; --surface2:#19253f; --border:#253453;
+  --text:#f1f5f9; --muted:#94a3b8; --accent:#14b8a6; --accent-d:#0f766e;
+  --accent-bg:rgba(20,184,166,.16); --blue:#38bdf8; --amber:#f59e0b;
+  --amber-bg:rgba(245,158,11,.16); --red:#f43f5e; --red-bg:rgba(244,63,94,.16);
+  --green:#22c55e; --green-bg:rgba(34,197,94,.16); --shadow:0 6px 20px rgba(0,0,0,.32);
+  --radius:14px;
+}
+body.light{
+  color-scheme:light;
+  --bg:#f1f5f9; --surface:#ffffff; --surface2:#f8fafc; --border:#cbd5e1;
+  --text:#0f172a; --muted:#475569; --accent:#0f766e; --accent-d:#0d9488;
+  --accent-bg:rgba(15,118,110,.10); --shadow:0 4px 14px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{
+  margin:0; padding:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg); color:var(--text); font-size:14px; line-height:1.4;
+  min-height:100vh; overflow-x:hidden;
+}
+body{padding-bottom:84px;}
+button,input,select{
+  font-family:inherit; font-size:inherit; color:inherit;
+  touch-action:manipulation;
+}
+header{
+  position:sticky; top:0; z-index:40; background:var(--surface); border-bottom:1px solid var(--border);
+  padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.brand{display:flex;align-items:center;gap:10px;}
+.logo{
+  width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#0f766e,#14b8a6);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;letter-spacing:-.5px;
+}
+.brand h1{margin:0;font-size:15px;font-weight:700;line-height:1.15;}
+.brand p{margin:1px 0 0;font-size:11px;color:var(--muted);}
+.icon-btn{
+  background:var(--surface2); border:1px solid var(--border); border-radius:10px;
+  padding:8px 12px; cursor:pointer; font-size:12px; font-weight:700;
+}
+main{max-width:720px;margin:0 auto;padding:12px 12px 24px;}
+.tab{display:none;}
+.tab.active{display:block;animation:fadeIn .18s ease;}
+@keyframes fadeIn{from{opacity:.45;transform:translateY(3px);}to{opacity:1;transform:none;}}
+
+.card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:13px; margin-bottom:12px; box-shadow:var(--shadow);
+}
+.card-title{
+  font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.4px;
+  color:var(--accent); margin:0 0 10px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+}
+.muted{color:var(--muted);font-size:12px;}
+.small{font-size:11px;}
+.row{display:flex;align-items:center;gap:8px;}
+.between{justify-content:space-between;}
+.wrap{flex-wrap:wrap;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+
+.date-bar{
+  display:flex; align-items:center; justify-content:space-between; gap:6px;
+  background:var(--surface2); border:1px solid var(--border); border-radius:12px; padding:6px 8px; margin-bottom:10px;
+}
+.date-bar input[type=date]{
+  background:transparent; border:none; color:var(--text); font-weight:700; text-align:center; font-size:13px; min-height:32px; width:auto; padding:0;
+}
+.date-bar button{
+  background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:7px 11px; cursor:pointer; font-weight:700;
+}
+
+.seg{
+  display:flex; background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:3px; gap:3px;
+}
+.seg button{
+  flex:1; background:transparent; border:none; border-radius:8px; padding:9px 6px;
+  font-size:12px; font-weight:700; color:var(--muted); cursor:pointer; transition:.15s;
+}
+.seg button.active{background:var(--accent); color:#0b1120;}
+body.light .seg button.active{color:#ffffff;}
+
+.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
+.pills::-webkit-scrollbar{display:none;}
+.pill{
+  white-space:nowrap; background:var(--surface2); border:1px solid var(--border); border-radius:999px;
+  padding:8px 12px; font-size:12px; font-weight:600; color:var(--muted); cursor:pointer; flex-shrink:0;
+}
+.pill.active{background:var(--accent-bg); border-color:var(--accent); color:var(--accent);}
+
+.kpi-box{
+  background:var(--surface2); border:1px solid var(--border); border-radius:11px; padding:9px 10px; text-align:center;
+}
+.kpi-box .lbl{font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:.3px;}
+.kpi-box .val{font-size:18px;font-weight:800;margin-top:2px;line-height:1.1;}
+.kpi-box .sub{font-size:10px;color:var(--muted);margin-top:2px;}
+
+.pbar{height:8px;background:var(--bg);border-radius:999px;overflow:hidden;border:1px solid var(--border);margin-top:5px;}
+.pbar > div{height:100%;border-radius:999px;transition:width .25s ease;background:var(--accent);width:0%;}
+.pbar.prot > div{background:#38bdf8;}
+.pbar.carb > div{background:#f59e0b;}
+.pbar.fat > div{background:#a78bfa;}
+.pbar.over > div{background:var(--red);}
+
+.meal-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  margin-bottom:10px; overflow:hidden;
+}
+.meal-hdr{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:10px 12px; background:var(--surface2); border-bottom:1px solid var(--border);
+}
+.meal-hdr .title{font-weight:700;font-size:13.5px;}
+.meal-hdr .meta{font-size:11px;color:var(--muted);}
+.chk-item{
+  display:flex; align-items:flex-start; gap:10px; padding:11px 12px;
+  border-bottom:1px solid var(--border); cursor:pointer;
+}
+.chk-item:last-child{border-bottom:none;}
+.chk-item.done{opacity:.75;background:var(--green-bg);}
+.chk-item.done .item-name{text-decoration:line-through;}
+.chk-box{
+  width:22px; height:22px; min-width:22px; border-radius:6px; border:2px solid var(--border);
+  display:flex; align-items:center; justify-content:center; margin-top:1px; font-size:13px; font-weight:900; color:#fff;
+  background:var(--surface); cursor:pointer;
+}
+.chk-item.done .chk-box{background:var(--green);border-color:var(--green);}
+.item-body{flex:1;min-width:0;}
+.item-name{font-weight:600;font-size:13px;}
+.item-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+.item-kcal{font-weight:700;font-size:12px;white-space:nowrap;color:var(--accent);}
+
+.badge{
+  display:inline-block; padding:3px 8px; border-radius:999px; font-size:11px; font-weight:700;
+}
+.b-green{background:var(--green-bg);color:var(--green);}
+.b-amber{background:var(--amber-bg);color:var(--amber);}
+.b-red{background:var(--red-bg);color:var(--red);}
+.b-teal{background:var(--accent-bg);color:var(--accent);}
+
+select, input[type=text], input[type=number], input[type=search], input[type=date]{
+  width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:10px;
+  padding:9px 10px; outline:none; min-height:42px; color:var(--text);
+}
+select{appearance:auto;-webkit-appearance:menulist;cursor:pointer;}
+select option{background:var(--surface);color:var(--text);}
+select:focus, input:focus{border-color:var(--accent);}
+.btn{
+  background:var(--accent); color:#0b1120; border:none; border-radius:10px;
+  padding:9px 14px; font-weight:700; cursor:pointer; font-size:13px; min-height:38px;
+}
+body.light .btn{color:#ffffff;}
+.btn.sec{background:var(--surface2);color:var(--text);border:1px solid var(--border);}
+.btn.danger{background:var(--red-bg);color:var(--red);border:1px solid var(--red);}
+.btn.sm{padding:6px 11px;font-size:12px;min-height:34px;}
+.btn:active{transform:scale(.97);}
+
+.ex-item{padding:11px 12px; border-bottom:1px solid var(--border);}
+.ex-item:last-child{border-bottom:none;}
+.ex-item.done{background:var(--green-bg);}
+.ex-top{display:flex;align-items:flex-start;gap:10px;}
+.ex-load{width:76px!important;min-height:36px!important;padding:5px 6px!important;font-size:12px;text-align:center;font-weight:700;}
+
+.timer-bar{
+  position:sticky; top:56px; z-index:30; background:var(--surface2); border:1px solid var(--accent);
+  border-radius:12px; padding:9px 11px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+}
+.timer-val{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent);min-width:60px;}
+
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;}
+th{background:var(--surface2);font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:700;}
+tr:last-child td{border-bottom:none;}
+
+nav.bottom-nav{
+  position:fixed; bottom:0; left:0; right:0; z-index:50;
+  background:var(--surface); border-top:1px solid var(--border);
+  display:grid; grid-template-columns:repeat(6,1fr); padding:6px 4px max(8px,env(safe-area-inset-bottom));
+}
+nav.bottom-nav button{
+  background:transparent; border:none; color:var(--muted); cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; gap:2px; padding:5px 2px; border-radius:9px;
+  font-size:10px; font-weight:700;
+}
+nav.bottom-nav button .ico{font-size:16px;line-height:1.1;}
+nav.bottom-nav button.active{color:var(--accent);background:var(--accent-bg);}
+
+.note{
+  background:var(--surface2); border-left:3px solid var(--accent); border-radius:8px;
+  padding:8px 10px; font-size:12px; color:var(--muted); margin-top:8px;
+}
+.note.amber{border-left-color:var(--amber);}
+.toast{
+  position:fixed; bottom:80px; left:50%; transform:translateX(-50%); background:#0f172a; color:#fff;
+  padding:9px 16px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid var(--accent);
+  box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:.22s; z-index:90; white-space:nowrap;
+}
+.toast.show{opacity:1;}
+.chart-svg{width:100%;height:175px;display:block;}
+.list-row{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:8px 0; border-bottom:1px solid var(--border);
+}
+.list-row:last-child{border-bottom:none;}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:30px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">MF</div>
+    <div>
+      <h1>MarcoFit — Treino &amp; Dieta</h1>
+      <p>93 kg • 1,75 m • 25a • 04h40 • Sem Whey</p>
+    </div>
+  </div>
+  <div class="row">
+    <button type="button" class="icon-btn" id="btnTheme" title="Alternar tema">Tema</button>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== TAB 1: HOJE ==================== -->
+  <section id="tab-hoje" class="tab active">
+    <div class="date-bar">
+      <button type="button" id="btnPrevDay">&lt;</button>
+      <div style="text-align:center;">
+        <input type="date" id="datePicker">
+        <div class="small muted" id="dateWeekday"></div>
+      </div>
+      <div class="row" style="gap:4px;">
+        <button type="button" id="btnToday" class="small">Hoje</button>
+        <button type="button" id="btnNextDay">&gt;</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Configuração do Dia</span>
+        <span class="badge b-teal" id="dayTargetBadge">Meta: 2.439 kcal</span>
+      </div>
+
+      <div class="muted small" style="margin-bottom:4px;">Cronograma (escolha a qualquer hora):</div>
+      <div class="seg" id="segCrono" style="margin-bottom:10px;">
+        <button type="button" data-val="A">A • Com lanche 16h (4 ref.)</button>
+        <button type="button" data-val="B">B • Sem lanche 16h (3 ref.)</button>
+      </div>
+
+      <div class="muted small" style="margin-bottom:4px;">Tipo de dia (atualiza kcal e arroz automaticamente):</div>
+      <div class="pills" id="pillsDayType" style="margin-bottom:10px;">
+        <button type="button" class="pill" data-val="padrao">Padrão (~2.439)</button>
+        <button type="button" class="pill" data-val="vespera">Véspera Pernas (+150g arroz)</button>
+        <button type="button" class="pill" data-val="corte">Corte Leve (-100g arroz)</button>
+        <button type="button" class="pill" data-val="ferias">Férias / Pós-almoço</button>
+        <button type="button" class="pill" data-val="livre">Dia c/ Refeição Livre</button>
+      </div>
+
+      <div id="snackSelectWrap">
+        <label for="snackSelect" class="muted small" style="display:block;margin-bottom:4px;font-weight:600;">
+          Café da tarde / Lanche 16h <span class="small" style="color:var(--accent);">(selecionar muda p/ Cronograma A)</span>:
+        </label>
+        <select id="snackSelect"></select>
+      </div>
+      <div class="note amber small" id="dayTipBox" style="display:none;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Consumo do Dia</span>
+        <span class="small muted" id="pctDoneTxt">0% concluído</span>
+      </div>
+      <div class="grid2" style="margin-bottom:8px;">
+        <div class="kpi-box">
+          <div class="lbl">Consumido / Meta</div>
+          <div class="val" id="kpiKcal">0</div>
+          <div class="sub" id="kpiKcalSub">de 2.439 kcal</div>
+          <div class="pbar" id="barKcal"><div></div></div>
+        </div>
+        <div class="kpi-box">
+          <div class="lbl">Proteína</div>
+          <div class="val" id="kpiProt">0 g</div>
+          <div class="sub" id="kpiProtSub">de 192,5 g</div>
+          <div class="pbar prot" id="barProt"><div></div></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div>
+          <div class="row between small"><span>Carboidrato</span><b id="txtCarb">0 / 279 g</b></div>
+          <div class="pbar carb" id="barCarb"><div></div></div>
+        </div>
+        <div>
+          <div class="row between small"><span>Gordura</span><b id="txtFat">0 / 60 g</b></div>
+          <div class="pbar fat" id="barFat"><div></div></div>
+        </div>
+      </div>
+      <div class="row between wrap" style="margin-top:11px;padding-top:10px;border-top:1px solid var(--border);gap:8px;">
+        <div class="row" style="gap:6px;">
+          <span class="small muted"><b>Água:</b></span>
+          <button type="button" class="btn sec sm" id="btnWaterMinus">-</button>
+          <span id="txtWater" style="font-weight:800;min-width:46px;text-align:center;">0,0 L</span>
+          <button type="button" class="btn sec sm" id="btnWaterPlus">+</button>
+          <span class="badge b-teal small" id="waterGoalBadge" style="font-size:10px;">Meta 5L+</span>
+        </div>
+        <div class="row" style="gap:6px;">
+          <button type="button" class="btn sec sm" id="btnWorkoutDone">Treino: Pendente</button>
+          <button type="button" class="btn sec sm" id="btnMarkAll">Marcar tudo</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mealsContainer"></div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Extras / Refeição Livre Hoje</span>
+        <span class="small muted" id="extrasTotalTxt">+0 kcal</span>
+      </div>
+      <div id="extrasList"></div>
+      <div class="grid2" style="margin-top:8px;">
+        <input type="text" id="extraName" placeholder="Ex: Churrasco ou Borelli">
+        <div class="row" style="gap:6px;">
+          <input type="number" id="extraKcal" placeholder="kcal" style="width:92px;">
+          <button type="button" class="btn sm" id="btnAddExtra">+</button>
+        </div>
+      </div>
+      <div class="pills" style="margin-top:8px;" id="quickExtraPills">
+        <button type="button" class="pill" data-name="Churrasco enxuto" data-k="1300" data-p="75" data-c="15" data-g="90">+ Churrasco enxuto (1.300)</button>
+        <button type="button" class="pill" data-name="Lanche + Borelli enxuto" data-k="1250" data-p="45" data-c="145" data-g="54">+ Lanche+Borelli enxuto (1.250)</button>
+        <button type="button" class="pill" data-name="Churrasco completo" data-k="1700" data-p="85" data-c="55" data-g="120">+ Churrasco completo (1.700)</button>
+        <button type="button" class="pill" data-name="Lanche + Borelli completo" data-k="1800" data-p="52" data-c="200" data-g="85">+ Lanche+Borelli completo (1.800)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: TREINO ==================== -->
+  <section id="tab-treino" class="tab">
+    <div class="timer-bar">
+      <div>
+        <div class="small muted" style="font-weight:700;">CRONÔMETRO DE DESCANSO</div>
+        <div class="timer-val" id="timerDisplay">01:30</div>
+      </div>
+      <div class="row wrap" style="gap:4px;">
+        <button type="button" class="pill timer-preset" data-sec="45">45s</button>
+        <button type="button" class="pill timer-preset" data-sec="60">60s</button>
+        <button type="button" class="pill timer-preset" data-sec="90">90s</button>
+        <button type="button" class="pill timer-preset" data-sec="120">120s</button>
+        <button type="button" class="btn sm" id="btnTimerToggle">Iniciar</button>
+        <button type="button" class="btn sec sm" id="btnTimerReset">Zerar</button>
+      </div>
+    </div>
+
+    <div class="pills" id="workoutDayPills" style="margin-bottom:10px;"></div>
+
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div class="meal-hdr">
+        <div>
+          <div class="title" id="workoutDayTitle">Treino</div>
+          <div class="meta" id="workoutDayProgress">0/0 concluídos</div>
+        </div>
+        <button type="button" class="btn sec sm" id="btnClearWorkout">Limpar dia</button>
+      </div>
+      <div id="workoutExercises"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Diretrizes em Déficit</span></div>
+      <div class="muted" style="line-height:1.55;">
+        • <b>Preserve as cargas pesadas:</b> se bater fadiga nos 7 dias seguidos, reduza 1 série dos acessórios ou tire 1 dia de descanso total a cada 7–10 dias.<br>
+        • <b>Cardio:</b> 3–4x/sem, 25–35 min moderado (evitar intenso logo após Pernas na Quarta e Domingo).<br>
+        • <b>NEAT:</b> 8.000–10.000 passos/dia. <b>Sono (acorda 04h40):</b> deitar ~21h00–21h30 (mín. ≥ 6h, ideal 7–8h).<br>
+        • <b>Férias / Pós-almoço:</b> espere 1h30–2h30, prefira máquinas/cabos se a digestão pesar e evite cafeína tarde.
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: FDS LIVRE ==================== -->
+  <section id="tab-fds" class="tab">
+    <div class="card">
+      <div class="card-title"><span>Simulador Semanal — 2 Refeições Livres</span></div>
+      <div class="muted small" style="margin-bottom:10px;">GET estimado: <b>~3.084 kcal/dia</b> (93 kg, 1,75 m, 25 anos, 7x/sem) • TMB: <b>~1.904 kcal</b>. Base 5 dias Manter Igual = 4× Padrão (2.439,4) + 1× Terça Véspera (2.631,4) = 12.389 kcal.</div>
+
+      <label for="rangeChurr" class="small muted"><b>Churrasco (Livre 1 — ideal Domingo Pós-Pernas 2):</b> <span id="valChurr" style="color:var(--accent);font-weight:800;">1.300 kcal</span></label>
+      <input type="range" id="rangeChurr" min="800" max="2800" step="50" value="1300">
+      <div class="pills" style="margin:6px 0 10px;">
+        <button type="button" class="pill fds-preset" data-ch="1300">Enxuto (1.300)</button>
+        <button type="button" class="pill fds-preset" data-ch="1700">Completo (1.700)</button>
+        <button type="button" class="pill fds-preset" data-ch="2200">Exagerado (2.200)</button>
+      </div>
+
+      <label for="rangeLanche" class="small muted"><b>Lanche + Borelli (Livre 2 — ideal Sábado à noite):</b> <span id="valLanche" style="color:var(--accent);font-weight:800;">1.250 kcal</span></label>
+      <input type="range" id="rangeLanche" min="800" max="2800" step="50" value="1250">
+      <div class="pills" style="margin:6px 0 12px;">
+        <button type="button" class="pill fds-preset" data-lb="1250">Enxuto (1.250)</button>
+        <button type="button" class="pill fds-preset" data-lb="1800">Completo (1.800)</button>
+        <button type="button" class="pill fds-preset" data-lb="2200">Exagerado (2.200)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Estratégia Seg–Sex</th><th>Média/dia</th><th>Déficit/dia</th><th>Perda/sem</th><th>Status</th></tr>
+          </thead>
+          <tbody id="fdsTableBody"></tbody>
+        </table>
+      </div>
+      <div class="note small">Pré-livre nos 2 dias = Café + Almoço + 5 g azeite (<b>~1.364 kcal/dia</b>; 2 dias = 2.728 kcal). Se comer o lanche das 16h antes da livre à noite, some ~140 kcal (descontar da noite).</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Onde Economizar 400–600 kcal sem Estragar o FDS</span></div>
+      <div class="muted" style="line-height:1.55;">
+        • <b>Churrasco:</b> priorize alcatra, maminha limpa, fraldinha e frango. Escolha <b>1</b> acompanhamento (1 pão de alho <i>ou</i> arroz/farofa) + vinagrete e salada.<br>
+        • <b>Lanche + Borelli:</b> peça <b>copinho (P/M)</b> em vez de casquinha recheada (-150 a 250 kcal). Evite empilhar burger duplo + bacon + batata grande + bebida açucarada.<br>
+        • <b>Bebidas:</b> refri zero ou água com gás liberam espaço; cerveja soma rápido (~150 kcal/lata).<br>
+        • <b>Balança pós-FDS:</b> subir 1–2 kg no domingo/segunda é retenção de sódio e glicogênio, não gordura real. Pese na terça/quarta após 48h hidratando bem.
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: CREPIOCA & TROCAS ==================== -->
+  <section id="tab-trocas" class="tab">
+    <div class="seg" style="margin-bottom:10px;" id="segTrocasView">
+      <button type="button" class="active" data-v="crepioca">Crepioca &amp; Requeijão</button>
+      <button type="button" data-v="trocas">Trocas Fáceis</button>
+    </div>
+
+    <div id="viewCrepioca">
+      <div class="card">
+        <div class="card-title"><span>Massa Base &amp; Modo de Preparo (3–4 min)</span></div>
+        <div class="muted" style="line-height:1.55;">
+          <b>Ingredientes:</b> 1 ovo inteiro (50 g) + <b>35 g goma de tapioca hidratada</b> (ou 30 g na Só Requeijão) + sal/orégano.<br>
+          <b>1)</b> Bata bem ovo + tapioca + sal até ficar liso.<br>
+          <b>2)</b> Frigideira antiaderente em fogo baixo (se untar, desconte dos 10 g de azeite do dia).<br>
+          <b>3)</b> Tampe 1–2 min até firmar bordas; vire ~30–45s.<br>
+          <b>4)</b> Recheie metade, dobre e deixe ~30s para aquecer/derreter.
+        </div>
+      </div>
+
+      <div id="crepiocaCards"></div>
+
+      <div class="card">
+        <div class="card-title"><span>Calculadora: Requeijão Light vs Tradicional</span></div>
+        <div class="grid2" style="margin-bottom:8px;">
+          <div>
+            <label for="selSpread" class="small muted">Produto</label>
+            <select id="selSpread">
+              <option value="Requeijão light">Requeijão light (180 kcal/100g)</option>
+              <option value="Requeijão tradicional">Requeijão tradicional (257 kcal/100g)</option>
+              <option value="Creme de ricota light">Creme de ricota light (125 kcal/100g)</option>
+              <option value="Queijo cottage">Queijo cottage (98 kcal/100g)</option>
+            </select>
+          </div>
+          <div>
+            <label for="numSpreadG" class="small muted">Gramas</label>
+            <input type="number" id="numSpreadG" value="15" min="1" max="150">
+          </div>
+        </div>
+        <div class="grid4" id="spreadResult"></div>
+        <div class="note small">15 g light (~27 kcal) ≈ 10,5 g tradicional • 20 g light (~36 kcal) ≈ 14 g tradicional (1 col. sopa rasa).</div>
+      </div>
+    </div>
+
+    <div id="viewTrocas" style="display:none;">
+      <input type="search" id="swapSearch" placeholder="Buscar troca (ex: arroz, frango, crepioca, requeijão...)" style="margin-bottom:8px;">
+      <div class="pills" id="swapCatPills" style="margin-bottom:10px;"></div>
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div id="swapsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: ALIMENTOS ==================== -->
+  <section id="tab-alimentos" class="tab">
+    <div class="card">
+      <div class="card-title">
+        <span>Montar &amp; Consultar Alimento</span>
+        <span class="badge b-teal" id="calcItemsCount">0 itens</span>
+      </div>
+      <input type="search" id="foodSearch" placeholder="Buscar alimento (77+ itens)..." style="margin-bottom:8px;">
+      <div id="foodSearchResults" style="max-height:220px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;display:none;margin-bottom:8px;"></div>
+      <div class="grid2" style="margin-bottom:8px;">
+        <div>
+          <label for="calcFoodSel" class="small muted">Alimento selecionado</label>
+          <select id="calcFoodSel"></select>
+        </div>
+        <div>
+          <label for="calcFoodGrams" class="small muted">Gramas</label>
+          <div class="row" style="gap:6px;">
+            <input type="number" id="calcFoodGrams" value="100" min="1" max="2000">
+            <button type="button" class="btn sm" id="btnAddCalcItem">Incluir</button>
+          </div>
+        </div>
+      </div>
+      <div id="calcCart"></div>
+      <div class="row between wrap" id="calcTotalsRow" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);display:none;">
+        <div class="small" id="calcTotalsTxt"></div>
+        <div class="row" style="gap:6px;">
+          <button type="button" class="btn sec sm" id="btnClearCart">Limpar</button>
+          <button type="button" class="btn sm" id="btnSendCart">Lançar em Hoje</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Cadastrar Novo Alimento (salva no app)</span></div>
+      <div class="grid2" style="margin-bottom:6px;">
+        <input type="text" id="newFoodName" placeholder="Nome (ex: Bolo fit caseiro)">
+        <select id="newFoodCat">
+          <option>Carboidratos</option><option>Proteínas</option><option>Ovos &amp; Laticínios</option>
+          <option>Frutas</option><option>Gorduras</option><option>Doces &amp; Extras</option>
+          <option>Refeições Livres</option><option>Leguminosas</option><option>Suplementos s/ Whey</option>
+        </select>
+      </div>
+      <div class="grid4" style="margin-bottom:8px;">
+        <div><label for="newFoodK" class="small muted">kcal/100g</label><input type="number" id="newFoodK" placeholder="0"></div>
+        <div><label for="newFoodP" class="small muted">Prot (g)</label><input type="number" id="newFoodP" step="0.1" placeholder="0"></div>
+        <div><label for="newFoodC" class="small muted">Carb (g)</label><input type="number" id="newFoodC" step="0.1" placeholder="0"></div>
+        <div><label for="newFoodG" class="small muted">Gord (g)</label><input type="number" id="newFoodG" step="0.1" placeholder="0"></div>
+      </div>
+      <button type="button" class="btn sm" id="btnSaveCustomFood" style="width:100%;">Salvar alimento na base</button>
+      <div id="customFoodsList" style="margin-top:8px;"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 6: EVOLUÇÃO ==================== -->
+  <section id="tab-progresso" class="tab">
+    <div class="card">
+      <div class="card-title"><span>Resumo: Diário • Semanal • Mensal • Médio</span></div>
+      <div class="grid2" style="margin-bottom:8px;">
+        <div class="kpi-box"><div class="lbl">Hoje</div><div class="val" id="statToday">0 kcal</div><div class="sub" id="statTodaySub">0,0 g P</div></div>
+        <div class="kpi-box"><div class="lbl">Média 7 dias</div><div class="val" id="stat7">—</div><div class="sub" id="stat7Sub">0 dias reg.</div></div>
+        <div class="kpi-box"><div class="lbl">Total 30 dias</div><div class="val" id="stat30Tot">—</div><div class="sub" id="stat30Sub">0 dias reg.</div></div>
+        <div class="kpi-box"><div class="lbl">Média 30 dias</div><div class="val" id="stat30Avg">—</div><div class="sub" id="stat30Train">0 treinos feitos</div></div>
+      </div>
+      <div class="small muted" style="margin:6px 0 4px;"><b>Calorias dos últimos 14 dias vs meta (2.500 kcal)</b></div>
+      <svg id="chartKcal14" class="chart-svg" viewBox="0 0 360 170"></svg>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Registro de Peso, Cintura &amp; Cargas</span></div>
+      <div class="grid2" style="margin-bottom:6px;">
+        <div><label for="wDate" class="small muted">Data</label><input type="date" id="wDate"></div>
+        <div><label for="wKg" class="small muted">Peso (kg)</label><input type="number" id="wKg" step="0.1" placeholder="93.0"></div>
+      </div>
+      <div class="grid4" style="margin-bottom:8px;">
+        <div><label for="wWaist" class="small muted">Cintura (cm)</label><input type="number" id="wWaist" step="0.5" placeholder="cm"></div>
+        <div><label for="wBench" class="small muted">Supino (kg)</label><input type="number" id="wBench" placeholder="kg"></div>
+        <div><label for="wSquat" class="small muted">Agach. (kg)</label><input type="number" id="wSquat" placeholder="kg"></div>
+        <div><label for="wRdl" class="small muted">RDL (kg)</label><input type="number" id="wRdl" placeholder="kg"></div>
+      </div>
+      <button type="button" class="btn sm" id="btnAddWeighIn" style="width:100%;">Registrar evolução</button>
+      <div class="table-wrap" style="margin-top:10px;">
+        <table>
+          <thead><tr><th>Data</th><th>Peso</th><th>Cint.</th><th>Sup/Ag/RDL</th><th></th></tr></thead>
+          <tbody id="weighTableBody"></tbody>
+        </table>
+      </div>
+      <svg id="chartWeight" class="chart-svg" viewBox="0 0 360 150" style="margin-top:8px;"></svg>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Backup dos Dados (Salvo Localmente)</span></div>
+      <div class="row wrap" style="gap:6px;">
+        <button type="button" class="btn sec sm" id="btnExportJSON">Exportar JSON</button>
+        <button type="button" class="btn sec sm" id="btnExportCSV">Exportar CSV Diário</button>
+        <label class="btn sec sm" style="display:inline-flex;align-items:center;cursor:pointer;">Importar JSON<input type="file" id="inputImportJSON" accept=".json" style="display:none;"></label>
+      </div>
+      <div class="note small">Valores nutricionais são estimativas aproximadas (referência TACO e médias comerciais). Os dados são salvos neste navegador (ou em memória se o modo prévia bloquear armazenamento local).</div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav" id="bottomNav">
+  <button type="button" class="active" data-tab="hoje"><span class="ico">&#9745;</span><span>Hoje</span></button>
+  <button type="button" data-tab="treino"><span class="ico">&#127947;</span><span>Treino</span></button>
+  <button type="button" data-tab="fds"><span class="ico">&#127828;</span><span>FDS</span></button>
+  <button type="button" data-tab="trocas"><span class="ico">&#8644;</span><span>Crepioca</span></button>
+  <button type="button" data-tab="alimentos"><span class="ico">&#128269;</span><span>Alimentos</span></button>
+  <button type="button" data-tab="progresso"><span class="ico">&#128200;</span><span>Evolução</span></button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+var STORE_KEY = "marcofit_v5_state";
+var memoryFallback = null;
+
+var BASE_FOODS = [
+  {n:"Arroz branco cozido",cat:"Carboidratos",k:128,p:2.5,c:28.1,g:0.2,ref:200},
+  {n:"Arroz integral cozido",cat:"Carboidratos",k:124,p:2.6,c:25.8,g:1.0,ref:200},
+  {n:"Feijão carioca cozido",cat:"Leguminosas",k:76,p:4.8,c:13.6,g:0.5,ref:100},
+  {n:"Feijão preto cozido",cat:"Leguminosas",k:77,p:4.5,c:14.0,g:0.5,ref:100},
+  {n:"Macarrão cozido",cat:"Carboidratos",k:102,p:3.4,c:20.4,g:0.5,ref:220},
+  {n:"Batata inglesa cozida",cat:"Carboidratos",k:52,p:1.2,c:11.9,g:0.1,ref:280},
+  {n:"Batata doce cozida",cat:"Carboidratos",k:77,p:0.6,c:18.4,g:0.1,ref:250},
+  {n:"Mandioca cozida",cat:"Carboidratos",k:125,p:0.6,c:30.1,g:0.3,ref:180},
+  {n:"Pão de forma tradicional",cat:"Carboidratos",k:260,p:8.5,c:50.0,g:3.0,ref:60},
+  {n:"Pão de forma integral",cat:"Carboidratos",k:253,p:9.4,c:49.9,g:3.7,ref:60},
+  {n:"Pão francês",cat:"Carboidratos",k:300,p:8.0,c:58.6,g:3.1,ref:50},
+  {n:"Aveia em flocos",cat:"Carboidratos",k:394,p:13.9,c:66.6,g:8.5,ref:50},
+  {n:"Goma de tapioca hidratada",cat:"Carboidratos",k:240,p:0.2,c:60.0,g:0.0,ref:35},
+  {n:"Cuscuz cozido",cat:"Carboidratos",k:113,p:2.2,c:25.3,g:0.7,ref:200},
+  {n:"Grão-de-bico cozido",cat:"Leguminosas",k:164,p:8.9,c:27.4,g:2.6,ref:100},
+  {n:"Lentilha cozida",cat:"Leguminosas",k:93,p:6.3,c:16.3,g:0.5,ref:100},
+  {n:"Peito de frango grelhado",cat:"Proteínas",k:159,p:32.0,c:0.0,g:2.5,ref:190},
+  {n:"Sobrecoxa s/ pele assada",cat:"Proteínas",k:190,p:26.0,c:0.0,g:9.0,ref:180},
+  {n:"Patinho bovino grelhado",cat:"Proteínas",k:219,p:35.9,c:0.0,g:7.3,ref:180},
+  {n:"Alcatra limpa",cat:"Proteínas",k:241,p:31.9,c:0.0,g:11.6,ref:170},
+  {n:"Contrafilé aparado",cat:"Proteínas",k:250,p:30.0,c:0.0,g:13.5,ref:170},
+  {n:"Fraldinha grelhada",cat:"Proteínas",k:225,p:29.0,c:0.0,g:11.5,ref:170},
+  {n:"Maminha limpa",cat:"Proteínas",k:218,p:30.5,c:0.0,g:10.0,ref:170},
+  {n:"Coxão mole",cat:"Proteínas",k:219,p:32.4,c:0.0,g:8.9,ref:170},
+  {n:"Picanha c/ gordura",cat:"Proteínas",k:289,p:26.4,c:0.0,g:19.5,ref:150},
+  {n:"Linguiça toscana",cat:"Proteínas",k:295,p:19.5,c:1.5,g:23.0,ref:100},
+  {n:"Lombo suíno",cat:"Proteínas",k:210,p:35.7,c:0.0,g:6.4,ref:170},
+  {n:"Tilápia grelhada",cat:"Proteínas",k:128,p:26.2,c:0.0,g:2.7,ref:200},
+  {n:"Merluza grelhada",cat:"Proteínas",k:122,p:26.6,c:0.0,g:0.9,ref:200},
+  {n:"Salmão grelhado",cat:"Proteínas",k:243,p:26.1,c:0.0,g:14.5,ref:150},
+  {n:"Atum em água drenado",cat:"Proteínas",k:116,p:25.5,c:0.0,g:0.8,ref:120},
+  {n:"Carne moída acém",cat:"Proteínas",k:212,p:26.7,c:0.0,g:10.9,ref:170},
+  {n:"Ovo inteiro cozido/grelhado",cat:"Ovos & Laticínios",k:144,p:12.6,c:0.8,g:9.6,ref:150},
+  {n:"Clara de ovo cozida",cat:"Ovos & Laticínios",k:52,p:10.9,c:0.7,g:0.2,ref:66},
+  {n:"Requeijão light",cat:"Ovos & Laticínios",k:180,p:11.0,c:3.0,g:14.0,ref:20},
+  {n:"Requeijão tradicional",cat:"Ovos & Laticínios",k:257,p:9.6,c:2.4,g:23.4,ref:15},
+  {n:"Creme de ricota light",cat:"Ovos & Laticínios",k:125,p:10.0,c:3.5,g:8.0,ref:30},
+  {n:"Queijo cottage",cat:"Ovos & Laticínios",k:98,p:11.1,c:3.4,g:4.3,ref:40},
+  {n:"Queijo mussarela",cat:"Ovos & Laticínios",k:330,p:22.6,c:3.0,g:25.2,ref:20},
+  {n:"Queijo minas frescal",cat:"Ovos & Laticínios",k:264,p:17.4,c:3.2,g:20.2,ref:30},
+  {n:"Iogurte natural desnatado",cat:"Ovos & Laticínios",k:41,p:3.8,c:5.8,g:0.3,ref:140},
+  {n:"Iogurte natural integral",cat:"Ovos & Laticínios",k:61,p:3.5,c:4.7,g:3.3,ref:170},
+  {n:"Iogurte grego zero açúcar",cat:"Ovos & Laticínios",k:58,p:7.0,c:5.5,g:0.5,ref:140},
+  {n:"Leite desnatado",cat:"Ovos & Laticínios",k:35,p:3.4,c:4.9,g:0.2,ref:200},
+  {n:"Proteína isolada de soja",cat:"Suplementos s/ Whey",k:370,p:88.0,c:2.0,g:1.0,ref:30},
+  {n:"Albumina natural",cat:"Suplementos s/ Whey",k:376,p:80.0,c:6.0,g:0.5,ref:30},
+  {n:"Banana prata/nanica",cat:"Frutas",k:89,p:1.1,c:22.8,g:0.3,ref:90},
+  {n:"Mamão formosa/papaya",cat:"Frutas",k:40,p:0.5,c:10.4,g:0.1,ref:150},
+  {n:"Maçã Fuji/Gala",cat:"Frutas",k:56,p:0.3,c:15.2,g:0.1,ref:130},
+  {n:"Tangerina",cat:"Frutas",k:53,p:0.8,c:13.3,g:0.3,ref:110},
+  {n:"Maracujá polpa",cat:"Frutas",k:68,p:2.0,c:12.3,g:2.1,ref:15},
+  {n:"Manga",cat:"Frutas",k:64,p:0.4,c:16.7,g:0.2,ref:150},
+  {n:"Melancia",cat:"Frutas",k:33,p:0.9,c:8.1,g:0.0,ref:200},
+  {n:"Melão",cat:"Frutas",k:29,p:0.7,c:7.5,g:0.0,ref:200},
+  {n:"Morango",cat:"Frutas",k:30,p:0.9,c:6.8,g:0.3,ref:150},
+  {n:"Uva fresca",cat:"Frutas",k:53,p:0.7,c:13.6,g:0.2,ref:100},
+  {n:"Abacaxi",cat:"Frutas",k:48,p:0.9,c:12.3,g:0.1,ref:150},
+  {n:"Abacate",cat:"Gorduras",k:96,p:1.2,c:6.0,g:8.4,ref:70},
+  {n:"Legumes variados",cat:"Legumes & Verduras",k:30,p:1.3,c:5.7,g:0.2,ref:150},
+  {n:"Brócolis cozido",cat:"Legumes & Verduras",k:25,p:2.1,c:4.4,g:0.5,ref:100},
+  {n:"Salada folhas verdes",cat:"Legumes & Verduras",k:18,p:1.2,c:3.0,g:0.2,ref:100},
+  {n:"Azeite de oliva extravirgem",cat:"Gorduras",k:884,p:0.0,c:0.0,g:100.0,ref:10},
+  {n:"Manteiga",cat:"Gorduras",k:726,p:0.4,c:0.1,g:82.4,ref:10},
+  {n:"Pasta de amendoim integral",cat:"Gorduras",k:588,p:25.0,c:20.0,g:50.0,ref:15},
+  {n:"Castanha-do-pará/Mix nuts",cat:"Gorduras",k:643,p:15.0,c:14.0,g:62.0,ref:20},
+  {n:"Chocolate 70% cacau",cat:"Doces & Extras",k:598,p:7.8,c:45.9,g:42.6,ref:20},
+  {n:"Doce de leite cremoso",cat:"Doces & Extras",k:315,p:5.5,c:59.5,g:6.0,ref:30},
+  {n:"Mel de abelha",cat:"Doces & Extras",k:309,p:0.0,c:84.0,g:0.0,ref:15},
+  {n:"Pão de alho",cat:"Refeições Livres",k:360,p:7.5,c:38.0,g:20.0,ref:70},
+  {n:"Farofa pronta",cat:"Refeições Livres",k:406,p:2.0,c:74.0,g:11.0,ref:40},
+  {n:"Maionese churrasco",cat:"Refeições Livres",k:210,p:2.0,c:12.0,g:17.0,ref:60},
+  {n:"Hambúrguer artesanal",cat:"Refeições Livres",k:275,p:16.0,c:21.0,g:14.0,ref:300},
+  {n:"Batata frita porção",cat:"Refeições Livres",k:280,p:3.5,c:36.0,g:14.0,ref:150},
+  {n:"Pizza mussarela/calabresa",cat:"Refeições Livres",k:270,p:11.0,c:30.0,g:12.0,ref:110},
+  {n:"Gelato creme/pistache Borelli",cat:"Refeições Livres",k:250,p:4.5,c:28.0,g:13.5,ref:130},
+  {n:"Sorbet de fruta base água",cat:"Refeições Livres",k:125,p:0.5,c:30.0,g:0.5,ref:130},
+  {n:"Cerveja pilsen",cat:"Bebidas",k:43,p:0.5,c:3.5,g:0.0,ref:350},
+  {n:"Refrigerante zero / água gás",cat:"Bebidas",k:0,p:0.0,c:0.0,g:0.0,ref:350}
+];
+
+var SWAPS_DATA = [
+  {cat:"Carboidratos",base:"Arroz branco cozido",qb:"200 g",alt:"Macarrão cozido",qa:"220–250 g",k:256,p:"7–8 g",obs:"Mesmo papel pré/pós-treino"},
+  {cat:"Carboidratos",base:"Arroz branco cozido",qb:"200 g",alt:"Batata inglesa cozida",qa:"280–480 g",k:250,p:"3–5 g",obs:"Muito volume p/ saciedade"},
+  {cat:"Carboidratos",base:"Arroz branco cozido",qb:"200 g",alt:"Batata doce cozida",qa:"320 g",k:246,p:"2 g",obs:"Absorção mais lenta"},
+  {cat:"Carboidratos",base:"Arroz branco cozido",qb:"200 g",alt:"Mandioca cozida",qa:"200 g",k:250,p:"1,2 g",obs:"Equivalência quase 1:1"},
+  {cat:"Carboidratos",base:"Pão de forma (2 fatias)",qb:"60 g",alt:"Aveia em flocos",qa:"40–45 g",k:158,p:"5,5 g",obs:"Ótimo c/ frutas"},
+  {cat:"Carboidratos",base:"Pão de forma (2 fatias)",qb:"60 g",alt:"Goma de tapioca",qa:"65 g",k:156,p:"0 g",obs:"Digestão rápida"},
+  {cat:"Carboidratos",base:"Pão de forma (2 fatias)",qb:"60 g",alt:"Pão francês",qa:"1 un (50 g)",k:150,p:"4 g",obs:"Quase idêntico em kcal"},
+  {cat:"Leguminosas",base:"Feijão carioca cozido",qb:"100 g",alt:"Lentilha cozida",qa:"85 g",k:79,p:"5,4 g",obs:"Rica em ferro e fibras"},
+  {cat:"Leguminosas",base:"Feijão carioca cozido",qb:"100 g",alt:"Grão-de-bico cozido",qa:"50 g",k:82,p:"4,5 g",obs:"Mais denso calórico"},
+  {cat:"Leguminosas",base:"Feijão carioca cozido",qb:"100 g",alt:"Arroz branco extra",qa:"60 g",k:77,p:"1,5 g",obs:"Útil antes de treino pesado"},
+  {cat:"Proteínas",base:"Peito de frango grelhado",qb:"190 g",alt:"Tilápia / Merluza",qa:"235 g",k:300,p:"61 g",obs:"Digestão leve pós-almoço"},
+  {cat:"Proteínas",base:"Peito de frango grelhado",qb:"190 g",alt:"Patinho grelhado",qa:"140–150 g",k:306,p:"50–54 g",obs:"+5g gordura"},
+  {cat:"Proteínas",base:"Patinho bovino grelhado",qb:"180 g",alt:"Alcatra / Maminha limpa",qa:"165–175 g",k:390,p:"53 g",obs:"Retire gordura aparente"},
+  {cat:"Proteínas",base:"Patinho bovino grelhado",qb:"180 g",alt:"Lombo suíno assado",qa:"180 g",k:378,p:"64 g",obs:"Excelente custo-benefício"},
+  {cat:"Proteínas",base:"Patinho bovino grelhado",qb:"180 g",alt:"Peito de frango grelhado",qa:"200–220 g",k:350,p:"64–70 g",obs:"Economiza ~45–75 kcal"},
+  {cat:"Ovos (Café)",base:"3 ovos + 2 claras",qb:"216 g",alt:"4 ovos inteiros",qa:"200 g",k:288,p:"25,2 g",obs:"+38 kcal (-5g choc à noite)"},
+  {cat:"Ovos (Café)",base:"3 ovos + 2 claras",qb:"216 g",alt:"Frango desfiado + 1 ovo",qa:"100g + 50g",k:231,p:"38 g",obs:"Rápido c/ frango pronto"},
+  {cat:"Laticínios",base:"Requeijão light",qb:"15 g",alt:"Requeijão tradicional",qa:"10,5 g",k:27,p:"1,0 g",obs:"Mesmas kcal que 15g light"},
+  {cat:"Laticínios",base:"Requeijão light",qb:"20 g",alt:"Requeijão tradicional",qa:"14 g",k:36,p:"1,3 g",obs:"Mesmas kcal que 20g light"},
+  {cat:"Laticínios",base:"Requeijão light",qb:"20 g",alt:"Creme de ricota light",qa:"30 g",k:38,p:"3 g",obs:"Mais volume no pão"},
+  {cat:"Laticínios",base:"Requeijão light",qb:"20 g",alt:"Queijo cottage",qa:"40 g",k:39,p:"4,4 g",obs:"Mais proteína"},
+  {cat:"Laticínios",base:"Requeijão light",qb:"20 g",alt:"Mussarela (½ fatia)",qa:"12 g",k:40,p:"2,7 g",obs:"Porção menor"},
+  {cat:"Laticínios",base:"Iogurte desnatado",qb:"140 g",alt:"Iogurte grego zero",qa:"100–120 g",k:58,p:"7–8 g",obs:"Checar se tem whey"},
+  {cat:"Laticínios",base:"Iogurte desnatado",qb:"140 g",alt:"Leite desnatado",qa:"170 ml",k:60,p:"5,8 g",obs:"Prático p/ misturar"},
+  {cat:"Lanche 16h",base:"Iogurte + maracujá + maçã",qb:"285 g",alt:"Crepioca leve (1 ovo + 30g tap.)",qa:"80 g",k:144,p:"6,4 g",obs:"Troca direta, zero ajuste"},
+  {cat:"Lanche 16h",base:"Iogurte + maracujá + maçã",qb:"285 g",alt:"Pão (30g) + frango (40g)",qa:"70 g",k:142,p:"15,4 g",obs:"Troca direta, boa proteína"},
+  {cat:"Lanche 16h",base:"Iogurte + maracujá + maçã",qb:"285 g",alt:"Tapioca (45g) + cottage (35g)",qa:"80 g",k:142,p:"4,0 g",obs:"Troca direta"},
+  {cat:"Lanche 16h",base:"Iogurte + maracujá + maçã",qb:"285 g",alt:"Pão (45g) + req. light (15g)",qa:"60 g",k:144,p:"5,5 g",obs:"Ou 10g tradicional"},
+  {cat:"Lanche 16h",base:"Iogurte + maracujá + maçã",qb:"285 g",alt:"Crepioca Frango + Req. Light",qa:"160 g",k:278,p:"27,2 g",obs:"Desc. -60g frango -40g arroz"},
+  {cat:"Lanche 16h",base:"Iogurte + maracujá + maçã",qb:"285 g",alt:"Crepioca Só Frango",qa:"145 g",k:251,p:"25,6 g",obs:"Zero laticínio; -60g frango"},
+  {cat:"Lanche 16h",base:"Iogurte + maracujá + maçã",qb:"285 g",alt:"Crepioca Só Requeijão Light",qa:"95 g",k:171,p:"8,0 g",obs:"Sem ajuste obrigatório"},
+  {cat:"Lanche 16h",base:"Iogurte + maracujá + maçã",qb:"285 g",alt:"Sanduíche Frango (2 fatias)",qa:"140 g",k:287,p:"26,5 g",obs:"Desc. -60g frango -40g arroz"},
+  {cat:"Frutas",base:"Banana prata (1 un)",qb:"90 g",alt:"Maçã média",qa:"140 g",k:78,p:"0,4 g",obs:"Fácil levar na mochila"},
+  {cat:"Frutas",base:"Banana prata (1 un)",qb:"90 g",alt:"Manga picada",qa:"125 g",k:80,p:"0,5 g",obs:"Mata vontade de doce"},
+  {cat:"Frutas",base:"Banana prata (1 un)",qb:"90 g",alt:"Melancia ou Melão",qa:"240–270 g",k:80,p:"2 g",obs:"Alto volume, pouca kcal"},
+  {cat:"Frutas",base:"Mamão (150 g)",qb:"150 g",alt:"Morango ou Melão",qa:"200 g",k:60,p:"1,8 g",obs:"Volume no café"},
+  {cat:"Doce",base:"Chocolate 70% cacau",qb:"20 g",alt:"Doce de leite cremoso",qa:"35 g",k:110,p:"1,9 g",obs:"1 col. sopa cheia"},
+  {cat:"Doce",base:"Chocolate 70% cacau",qb:"20 g",alt:"Pasta de amendoim + mel",qa:"15g + 10g",k:119,p:"3,7 g",obs:"Ótimo com maçã"},
+  {cat:"Emergência s/ Whey",base:"Carne extra",qb:"~100 g",alt:"Proteína isolada de soja",qa:"30 g",k:111,p:"26,4 g",obs:"Barata, zero leite/whey"},
+  {cat:"Emergência s/ Whey",base:"Carne extra",qb:"~100 g",alt:"Albumina natural",qa:"30 g",k:113,p:"24,0 g",obs:"Clara desidratada"},
+  {cat:"Emergência s/ Whey",base:"Lanche zero preparo",qb:"-",alt:"Ovos cozidos (lote dom.)",qa:"2–3 un",k:180,p:"16 g",obs:"2 un=144 | 3 un=216 kcal"}
+];
+
+var WORKOUTS_ORDER = [
+  "Segunda • Push 1", "Terça • Pull 1", "Quarta • Legs 1",
+  "Quinta • Push 2", "Sexta • Pull 2", "Sábado • Ombro & Core", "Domingo • Legs 2"
+];
+var WORKOUTS_DAYS = {
+  "Segunda • Push 1": [
+    {bloco:"Peito",ex:"Manguito rotação externa polia",s:"3",reps:"15 reps",rest:"45s",dica:"Aquecimento articular"},
+    {bloco:"Peito",ex:"Supino Reto Barra/Smith/Articulado",s:"4",reps:"8-10 reps",rest:"120s",dica:"Carga alta; foco em força"},
+    {bloco:"Peito",ex:"Supino Inclinado com Halteres",s:"4",reps:"10-12 reps",rest:"90s",dica:"Descida controlada 2-3s"},
+    {bloco:"Peito",ex:"Crucifixo Crossover polia média",s:"4",reps:"10-12 reps",rest:"75s",dica:"Segurar 1s no meio"},
+    {bloco:"Ombro",ex:"Desenvolvimento com Halteres",s:"3-4",reps:"10-12 reps",rest:"90s",dica:"Manutenção controlada"},
+    {bloco:"Tríceps",ex:"Tríceps Testa Barra W/Halter",s:"4",reps:"10-12 reps",rest:"75s",dica:"Cotovelos firmes"},
+    {bloco:"Tríceps",ex:"Tríceps Corda polia",s:"3",reps:"12 máx.",rest:"60s",dica:"Abrir a corda no final"}
+  ],
+  "Terça • Pull 1": [
+    {bloco:"Costas",ex:"Barra Fixa ou Puxada Alta Aberta",s:"4",reps:"8-12 reps",rest:"90-120s",dica:"Largura dorsal"},
+    {bloco:"Costas",ex:"Remada Curvada Barra Livre Supinada",s:"4",reps:"10-12 reps",rest:"90-120s",dica:"Lombar firme"},
+    {bloco:"Costas",ex:"Puxada Alta Triângulo/Neutra",s:"4",reps:"10-12 reps",rest:"90s",dica:"Alongar bem no topo"},
+    {bloco:"Post. Ombro",ex:"Crucifixo Invertido Máquina",s:"4",reps:"12-15 reps",rest:"60s",dica:"Deltoide posterior"},
+    {bloco:"Bíceps",ex:"Rosca Banco Inclinado 45° Halteres",s:"4",reps:"10-12 reps",rest:"75s",dica:"Cabeça longa alongada"},
+    {bloco:"Bíceps",ex:"Rosca Scott Máquina",s:"3",reps:"10-12 reps",rest:"60s",dica:"Descida controlada"}
+  ],
+  "Quarta • Legs 1": [
+    {bloco:"Quadríceps",ex:"Agachamento Livre ou Hack Machine",s:"4",reps:"8-12 reps",rest:"120-150s",dica:"Base de força"},
+    {bloco:"Quadríceps",ex:"Leg Press 45°",s:"4",reps:"10-12 reps",rest:"90-120s",dica:"Pés baixos"},
+    {bloco:"Quadríceps",ex:"Cadeira Extensora (drop última)",s:"4",reps:"12 reps",rest:"75s",dica:"Drop-set duplo na 4ª"},
+    {bloco:"Adutores",ex:"Cadeira Adutora",s:"4",reps:"12-15 reps",rest:"60s",dica:"Controlar abertura"},
+    {bloco:"Panturrilha",ex:"Panturrilha no Leg Press ou Smith em pé",s:"4",reps:"15 reps",rest:"60s",dica:"Alongar calcanhar"}
+  ],
+  "Quinta • Push 2": [
+    {bloco:"Peito",ex:"Manguito rotação externa polia",s:"3",reps:"15 reps",rest:"45s",dica:"Aquecimento articular"},
+    {bloco:"Peito",ex:"Supino Inclinado no Smith",s:"4",reps:"10-12 reps",rest:"90-120s",dica:"Peitoral superior"},
+    {bloco:"Peito",ex:"Supino Reto Articulado ou Paralelas",s:"4",reps:"10-12 reps",rest:"90s",dica:"Segurança p/ carga"},
+    {bloco:"Peito",ex:"Peck Deck ou Declinado",s:"4",reps:"10-12 reps",rest:"75s",dica:"Esmagar 1s no pico"},
+    {bloco:"Ombro",ex:"Elevação Lateral Sentado Halteres",s:"4",reps:"12 reps",rest:"60s",dica:"Sem roubar"},
+    {bloco:"Tríceps",ex:"Tríceps Francês Polia Corda/Halter",s:"4",reps:"10-12 reps",rest:"75s",dica:"Cabeça longa"},
+    {bloco:"Tríceps",ex:"Tríceps Pushdown Barra reta/V",s:"3",reps:"12-15 reps",rest:"60s",dica:"Escápulas estáveis"}
+  ],
+  "Sexta • Pull 2": [
+    {bloco:"Costas",ex:"Remada Cavalinho Barra T/Art. Pronada",s:"4",reps:"10-12 reps",rest:"90-120s",dica:"Espessura dorsal"},
+    {bloco:"Costas",ex:"Remada Unilateral Halter Serrote",s:"4",reps:"10-12/lado",rest:"75s",dica:"Puxar p/ quadril"},
+    {bloco:"Costas",ex:"Pull Down Corda ou Barra Reta",s:"4",reps:"12 reps",rest:"75s",dica:"Tensão constante"},
+    {bloco:"Post. Ombro",ex:"Face Pull Polia alta corda",s:"4",reps:"12-15 reps",rest:"60s",dica:"Direção dos olhos"},
+    {bloco:"Bíceps",ex:"Rosca Direta Barra W/Reta",s:"4",reps:"10-12 reps",rest:"75s",dica:"Sem balançar tronco"},
+    {bloco:"Braquial",ex:"Rosca Martelo Halteres",s:"3",reps:"10-12 reps",rest:"60s",dica:"Grossura de braço"}
+  ],
+  "Sábado • Ombro & Core": [
+    {bloco:"Ombro",ex:"Elevação Lateral Unilateral Polia Baixa",s:"4",reps:"12-15/lado",rest:"60s",dica:"Cabo constante"},
+    {bloco:"Ombro",ex:"Elevação Lateral Halteres (drop última)",s:"4",reps:"10-12 reps",rest:"60s",dica:"Drop-set na última"},
+    {bloco:"Post. Ombro",ex:"Crucifixo Invertido Peck Deck/curvado",s:"4",reps:"12-15 reps",rest:"60s",dica:"Postura e 3D"},
+    {bloco:"Ombro",ex:"Remada Alta Aberta Polia/Barra",s:"3",reps:"10-12 reps",rest:"60s",dica:"Pegada aberta"},
+    {bloco:"Braços",ex:"Bi-set Tríceps Corda + Rosca Martelo",s:"3",reps:"12-15 + 10-12",rest:"60s",dica:"Sem pausa entre os 2"},
+    {bloco:"Core",ex:"Abdominal Supra Polia c/ carga",s:"4",reps:"15 reps",rest:"60s",dica:"Hipertrofia core"},
+    {bloco:"Core",ex:"Abdominal Infra elevação pernas",s:"4",reps:"15 reps",rest:"60s",dica:"Descida controlada"},
+    {bloco:"Cardio",ex:"Cardio Moderado esteira incl./bike",s:"1",reps:"30-40 min",rest:"-",dica:"Poupar domingo"}
+  ],
+  "Domingo • Legs 2": [
+    {bloco:"Posterior",ex:"Cadeira Flexora Sentado",s:"4",reps:"10-12 reps",rest:"90s",dica:"Maior alongamento"},
+    {bloco:"Posterior",ex:"RDL com Barra ou Stiff Halteres",s:"4",reps:"10 reps",rest:"90-120s",dica:"Alongar posterior"},
+    {bloco:"Glúteo",ex:"Elevação Pélvica com Barra Hip Thrust",s:"4",reps:"10-12 reps",rest:"90-120s",dica:"Segurar 2s no topo"},
+    {bloco:"Unilateral",ex:"Agachamento Búlgaro Halteres",s:"3",reps:"10-12/perna",rest:"90s",dica:"Tronco leve à frente"},
+    {bloco:"Glúteo Médio",ex:"Cadeira Abdutora tronco à frente",s:"4",reps:"12-15 máx.",rest:"60s",dica:"Costas fora encosto"},
+    {bloco:"Panturrilha",ex:"Panturrilha Sentado Sóleo",s:"4",reps:"15 reps",rest:"60s",dica:"Completa quarta"}
+  ]
+};
+
+var SNACKS = {
+  iogurte:{label:"1. Iogurte desn. (140g) + maracujá (15g) + maçã (130g) [Padrão — 140 kcal]",items:[["Iogurte natural desnatado",140],["Maracujá polpa",15],["Maçã Fuji/Gala",130]],af:0,aa:0,ap:0,note:"Sem desconto no almoço/janta."},
+  crep_fr_req_l:{label:"2. Crepioca Frango (60g) + Req. Light (15g) [desc. -60g frango, -40g arroz]",items:[["Ovo inteiro cozido/grelhado",50],["Goma de tapioca hidratada",35],["Peito de frango grelhado",60],["Requeijão light",15]],af:-60,aa:-40,ap:0,note:"Almoço ajustado automaticamente (-60g frango e -40g arroz)."},
+  crep_fr_req_t:{label:"3. Crepioca Frango (60g) + Req. Trad. (15g) [desc. -60g frango, -50g arroz]",items:[["Ovo inteiro cozido/grelhado",50],["Goma de tapioca hidratada",35],["Peito de frango grelhado",60],["Requeijão tradicional",15]],af:-60,aa:-50,ap:0,note:"Almoço ajustado automaticamente (-60g frango e -50g arroz)."},
+  crep_fr:{label:"4. Crepioca Só Frango (60g) [zero laticínio; desc. -60g frango]",items:[["Ovo inteiro cozido/grelhado",50],["Goma de tapioca hidratada",35],["Peito de frango grelhado",60]],af:-60,aa:0,ap:0,note:"Zero laticínio. Almoço ajustado (-60g frango)."},
+  crep_req_l:{label:"5. Crepioca Só Requeijão Light (30g tap. + 15g req.)",items:[["Ovo inteiro cozido/grelhado",50],["Goma de tapioca hidratada",30],["Requeijão light",15]],af:0,aa:0,ap:0,note:"Sem desconto obrigatório (~171 kcal)."},
+  crep_leve:{label:"6. Crepioca Leve (1 ovo + 30g tap.) [troca direta]",items:[["Ovo inteiro cozido/grelhado",50],["Goma de tapioca hidratada",30]],af:0,aa:0,ap:0,note:"Troca direta (~144 kcal)."},
+  pao_fr_1:{label:"7. Pão forma (30g) + Frango (40g) [troca direta]",items:[["Pão de forma tradicional",30],["Peito de frango grelhado",40]],af:0,aa:0,ap:0,note:"Troca direta com 15,4g de proteína."},
+  pao_ovo_1:{label:"8. Pão forma (30g) + 1 Ovo (50g) [troca direta]",items:[["Pão de forma tradicional",30],["Ovo inteiro cozido/grelhado",50]],af:0,aa:0,ap:0,note:"Troca direta (~150 kcal)."},
+  tap_cot:{label:"9. Tapioca (45g) + Cottage (35g) [troca direta]",items:[["Goma de tapioca hidratada",45],["Queijo cottage",35]],af:0,aa:0,ap:0,note:"Troca direta (~142 kcal)."},
+  pao_req:{label:"10. Pão forma (45g) + Req. Light (15g) [troca direta]",items:[["Pão de forma tradicional",45],["Requeijão light",15]],af:0,aa:0,ap:0,note:"Troca direta (~144 kcal)."},
+  sand_fr:{label:"11. Sanduíche Frango (60g pão + 60g frango + 20g req. light)",items:[["Pão de forma tradicional",60],["Peito de frango grelhado",60],["Requeijão light",20]],af:-60,aa:-40,ap:0,note:"Almoço ajustado automaticamente (-60g frango e -40g arroz)."},
+  pao_2ovos:{label:"12. Pão forma (60g) + 2 Ovos (100g) [desc. -50g arroz, -40g patinho]",items:[["Pão de forma tradicional",60],["Ovo inteiro cozido/grelhado",100]],af:0,aa:-50,ap:-40,note:"Ajuste automático (-50g arroz almoço e -40g patinho janta)."},
+  soja_boost:{label:"13. Iogurte+Maçã + 30g Soja Isolada [desc. -40g frango, -30g patinho]",items:[["Iogurte natural desnatado",140],["Maracujá polpa",15],["Maçã Fuji/Gala",130],["Proteína isolada de soja",30]],af:-40,aa:0,ap:-30,note:"Sem whey (-40g frango almoço e -30g patinho janta)."},
+  ovos_boost:{label:"14. Iogurte+Maçã + 2 Ovos Cozidos [desc. -20g frango, -40g patinho]",items:[["Iogurte natural desnatado",140],["Maracujá polpa",15],["Maçã Fuji/Gala",130],["Ovo inteiro cozido/grelhado",100]],af:-20,aa:0,ap:-40,note:"Lote domingo (-20g frango almoço e -40g patinho janta)."}
+};
+var SNACK_ORDER = ["iogurte","crep_fr_req_l","crep_fr_req_t","crep_fr","crep_req_l","crep_leve","pao_fr_1","pao_ovo_1","tap_cot","pao_req","sand_fr","pao_2ovos","soja_boost","ovos_boost"];
+
+var CREPIOCA_RECIPES = [
+  {key:"crep_fr_req_l",title:"1. Frango + Requeijão Light",badge:"Mais completa",ing:"1 ovo (50g) + 35g tapioca + 60g frango desfiado + 15g req. light",adj:"Desc.: -60g frango e -40g arroz no almoço"},
+  {key:"crep_fr",title:"2. Só Frango",badge:"Zero laticínio",ing:"1 ovo (50g) + 35g tapioca + 60g frango temperado",adj:"Desc.: -60g frango no almoço"},
+  {key:"crep_req_l",title:"3. Só Requeijão Light",badge:"Rápida e leve",ing:"1 ovo (50g) + 30g tapioca + 15g req. light",adj:"Sem desconto obrigatório (~171 kcal)"},
+  {key:"crep_fr_req_t",title:"4. Frango + Requeijão Trad.",badge:"Tradicional",ing:"1 ovo (50g) + 35g tapioca + 60g frango + 15g req. trad.",adj:"Desc.: -60g frango e -50g arroz no almoço"}
+];
+
+function pad2(n){return n<10?"0"+n:""+n;}
+function todayISO(){
+  var d=new Date();
+  return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
+}
+function addDaysISO(iso,delta){
+  var p=iso.split("-");
+  var dt=new Date(Number(p[0]),Number(p[1])-1,Number(p[2])+delta);
+  return dt.getFullYear()+"-"+pad2(dt.getMonth()+1)+"-"+pad2(dt.getDate());
+}
+function weekdayPT(iso){
+  var p=iso.split("-");
+  var dt=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
+  try{
+    return dt.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"short"});
+  }catch(e){
+    return iso;
+  }
+}
+function fmt(n,d){
+  var dec = (typeof d === "number") ? d : 0;
+  var v = Number(n) || 0;
+  try{
+    return v.toLocaleString("pt-BR",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+  }catch(e){
+    return v.toFixed(dec).replace(".",",");
+  }
+}
+function escHtml(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function makeDefaultState(){
+  return {
+    theme:"dark",
+    currentDate:todayISO(),
+    activeWorkoutDay:WORKOUTS_ORDER[0],
+    logs:{},
+    workoutChecks:{},
+    loads:{},
+    customFoods:[],
+    weighIns:[{date:todayISO(),kg:93.0,waist:"",bench:"",squat:"",rdl:""}],
+    calcCart:[]
+  };
+}
+function loadState(){
+  try{
+    var raw = window.localStorage.getItem(STORE_KEY);
+    if(raw){
+      var parsed = JSON.parse(raw);
+      var def = makeDefaultState();
+      for(var k in def){
+        if(parsed[k] === undefined || parsed[k] === null) parsed[k] = def[k];
+      }
+      return parsed;
+    }
+  }catch(e){
+    if(memoryFallback) return memoryFallback;
+  }
+  return makeDefaultState();
+}
+var state = loadState();
+function saveState(){
+  memoryFallback = state;
+  try{
+    window.localStorage.setItem(STORE_KEY, JSON.stringify(state));
+  }catch(e){}
+}
+
+var toastTimer = null;
+function toast(msg){
+  var el = document.getElementById("toast");
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){el.classList.remove("show");}, 2100);
+}
+
+function getAllFoods(){
+  return BASE_FOODS.concat(state.customFoods || []);
+}
+function findFood(name){
+  var list = getAllFoods();
+  for(var i=0;i<list.length;i++){
+    if(list[i].n === name) return list[i];
+  }
+  return {n:name,k:0,p:0,c:0,g:0};
+}
+function calcMacros(items){
+  var k=0,p=0,c=0,g=0;
+  for(var i=0;i<items.length;i++){
+    var f = findFood(items[i][0]);
+    var gr = items[i][1];
+    k += f.k * gr / 100;
+    p += f.p * gr / 100;
+    c += f.c * gr / 100;
+    g += f.g * gr / 100;
+  }
+  return {k:k,p:p,c:c,g:g};
+}
+function getDayLog(iso){
+  if(!state.logs[iso]){
+    var p=iso.split("-");
+    var wd = new Date(Number(p[0]),Number(p[1])-1,Number(p[2])).getDay();
+    var dt = "padrao";
+    if(wd===2 || wd===6) dt = "vespera";
+    state.logs[iso] = {
+      crono:"A", dayType:dt, snackKey:"iogurte",
+      checked:{}, extras:[], water:0, workoutDone:false
+    };
+  }
+  return state.logs[iso];
+}
+function mkItem(id,name,grams,label){
+  var f = findFood(name);
+  return {
+    id:id, name:name, grams:grams, label:label || "",
+    k:f.k*grams/100, p:f.p*grams/100, c:f.c*grams/100, g:f.g*grams/100
+  };
+}
+function buildMeals(log){
+  var rL = log.dayType==="vespera"?50:(log.dayType==="corte"?-50:(log.dayType==="ferias"?-50:0));
+  var rD = log.dayType==="vespera"?100:(log.dayType==="corte"?-50:(log.dayType==="ferias"?50:0));
+  var sk = (log.crono==="A") ? (SNACKS[log.snackKey] || SNACKS.iogurte) : SNACKS.iogurte;
+
+  var meals = [];
+  meals.push({
+    id:"pre", title:"04:40 • Pré-treino", note:"Café preto + pré-treino + creatina",
+    items:[{id:"pre_1",name:"Café preto / Pré-treino / Creatina",grams:0,label:"0 kcal",k:0,p:0,c:0,g:0}]
+  });
+  meals.push({
+    id:"cafe", title:"07:00 • Café da Manhã", note:"Pós-treino principal",
+    items:[
+      mkItem("cf_pao","Pão de forma tradicional",60,"2 fatias"),
+      mkItem("cf_ovo","Ovo inteiro cozido/grelhado",150,"3 un"),
+      mkItem("cf_cla","Clara de ovo cozida",66,"2 claras"),
+      mkItem("cf_req","Requeijão light",20,"1 col. rasa"),
+      mkItem("cf_mam","Mamão formosa/papaya",150,""),
+      mkItem("cf_ban","Banana prata/nanica",90,"1 un média")
+    ]
+  });
+
+  var alNote = log.dayType==="ferias" ? "Versão leve pós-almoço (s/ feijão)" : "Base proteica";
+  var alItems = [
+    mkItem("al_fra","Peito de frango grelhado",Math.max(0,190+(log.crono==="A"?sk.af:0)),(log.crono==="A"&&sk.af)?("Ajuste "+sk.af+"g"):"ou 180g patinho"),
+    mkItem("al_arr","Arroz branco cozido",Math.max(0,200+rL+(log.crono==="A"?sk.aa:0)),(rL+(log.crono==="A"?sk.aa:0))!==0?("Ajustado"):""),
+    mkItem("al_leg","Legumes variados",150,"À vontade"),
+    mkItem("al_tan","Tangerina",110,"1 un")
+  ];
+  if(log.dayType!=="ferias"){
+    alItems.splice(2,0,mkItem("al_fei","Feijão carioca cozido",100,"1 concha"));
+  }
+  meals.push({id:"almoco",title:"12:00 • Almoço",note:alNote,items:alItems});
+
+  if(log.crono==="A"){
+    var lnItems = [];
+    for(var i=0;i<sk.items.length;i++){
+      lnItems.push(mkItem("ln_"+i,sk.items[i][0],sk.items[i][1],""));
+    }
+    meals.push({id:"lanche",title:"16:00 • Lanche da Tarde",note:sk.note,items:lnItems});
+  }
+
+  if(log.dayType==="livre"){
+    meals.push({id:"janta_livre",title:"Refeição Livre (Noite/Almoço)",note:"Lance abaixo em Extras / Refeição Livre",items:[]});
+  }else{
+    var dnItems = [
+      mkItem("jn_pat","Patinho bovino grelhado",Math.max(0,180+(log.crono==="A"?sk.ap:0)),(log.crono==="A"&&sk.ap)?("Ajuste "+sk.ap+"g"):"ou 190g frango"),
+      mkItem("jn_arr","Arroz branco cozido",Math.max(0,200+rD),""),
+      mkItem("jn_fei","Feijão carioca cozido",log.dayType==="ferias"?200:100,log.dayType==="ferias"?"Inclui almoço":"1 concha"),
+      mkItem("jn_leg","Legumes variados",150,"À vontade")
+    ];
+    if(log.crono==="B"){
+      dnItems.push(mkItem("jn_iog","Iogurte natural desnatado",140,""));
+      dnItems.push(mkItem("jn_mar","Maracujá polpa",15,""));
+      dnItems.push(mkItem("jn_mac","Maçã Fuji/Gala",130,"Ou levar às 16h"));
+    }
+    dnItems.push(mkItem("jn_cho","Chocolate 70% cacau",20,"2-4 quadradinhos"));
+    meals.push({id:"janta",title:"20:00 • Janta",note:log.crono==="A"?"Mais leve (~36,5%)":"Inclui iogurte+fruta (~42,3%)",items:dnItems});
+  }
+
+  meals.push({
+    id:"preparo",title:"Preparo Diário",note:log.dayType==="livre"?"Metade (5g) p/ café/almoço":"1 col. sopa rasa",
+    items:[mkItem("az_1","Azeite de oliva extravirgem",log.dayType==="livre"?5:10,"Medido")]
+  });
+  return meals;
+}
+
+function computeDayTotals(iso){
+  var log = state.logs[iso];
+  if(!log) return {hasData:false,k:0,p:0,c:0,g:0,tk:2439,tp:192.5,tc:278.6,tg:59.6,workoutDone:false};
+  var meals = buildMeals(log);
+  var k=0,p=0,c=0,g=0,tk=0,tp=0,tc=0,tg=0,cnt=0;
+  for(var i=0;i<meals.length;i++){
+    var items = meals[i].items;
+    for(var j=0;j<items.length;j++){
+      var it = items[j];
+      tk+=it.k; tp+=it.p; tc+=it.c; tg+=it.g;
+      if(log.checked && log.checked[it.id]){
+        k+=it.k; p+=it.p; c+=it.c; g+=it.g; cnt++;
+      }
+    }
+  }
+  var exs = log.extras || [];
+  for(var e=0;e<exs.length;e++){
+    k += Number(exs[e].k)||0;
+    p += Number(exs[e].p)||0;
+    c += Number(exs[e].c)||0;
+    g += Number(exs[e].g)||0;
+  }
+  if(log.dayType==="livre"){tk=2524;tp=185;tc=290;tg=65;}
+  return {hasData:(cnt>0 || exs.length>0),k:k,p:p,c:c,g:g,tk:tk,tp:tp,tc:tc,tg:tg,workoutDone:!!log.workoutDone};
+}
+
+function setBar(id,ratio){
+  var wrap = document.getElementById(id);
+  if(!wrap) return;
+  var inner = wrap.firstElementChild;
+  var pct = Math.max(0,Math.min(100,ratio*100));
+  inner.style.width = pct+"%";
+  wrap.classList.toggle("over", ratio > 1.08);
+}
+
+function populateSnackSelect(){
+  var sel = document.getElementById("snackSelect");
+  if(!sel || sel.options.length>0) return;
+  for(var i=0;i<SNACK_ORDER.length;i++){
+    var k = SNACK_ORDER[i];
+    var opt = document.createElement("option");
+    opt.value = k;
+    opt.textContent = SNACKS[k].label;
+    sel.appendChild(opt);
+  }
+}
+
+function renderHoje(){
+  var iso = state.currentDate;
+  var log = getDayLog(iso);
+  document.getElementById("datePicker").value = iso;
+  document.getElementById("dateWeekday").textContent = weekdayPT(iso);
+
+  var segBtns = document.querySelectorAll("#segCrono button");
+  for(var i=0;i<segBtns.length;i++){
+    segBtns[i].classList.toggle("active", segBtns[i].getAttribute("data-val")===log.crono);
+  }
+  var pills = document.querySelectorAll("#pillsDayType .pill");
+  for(var j=0;j<pills.length;j++){
+    pills[j].classList.toggle("active", pills[j].getAttribute("data-val")===log.dayType);
+  }
+
+  populateSnackSelect();
+  document.getElementById("snackSelect").value = log.snackKey || "iogurte";
+
+  var tips = [];
+  if(log.dayType==="vespera") tips.push("Terça/Sábado: +50g arroz almoço e +100g janta p/ Pernas 1 e 2 às 04h40.");
+  if(log.dayType==="corte") tips.push("Corte leve (-100g arroz/dia): abre ~640 kcal em 5 dias pro FDS.");
+  if(log.dayType==="ferias") tips.push("Férias pós-almoço: 150g arroz s/ feijão no almoço, aguarde 1h30-2h30.");
+  if(log.dayType==="livre") tips.push("Dia Livre: mantenha Café + Almoço (~1.364 kcal) e lance a livre em Extras.");
+  if(log.crono==="A" && SNACKS[log.snackKey] && SNACKS[log.snackKey].note) tips.push(SNACKS[log.snackKey].note);
+  var tb = document.getElementById("dayTipBox");
+  if(tips.length){tb.style.display="block";tb.textContent=tips.join(" ");}
+  else{tb.style.display="none";}
+
+  var meals = buildMeals(log);
+  var tot = computeDayTotals(iso);
+  document.getElementById("dayTargetBadge").textContent = "Meta: "+fmt(tot.tk)+" kcal";
+  document.getElementById("kpiKcal").textContent = fmt(tot.k);
+  document.getElementById("kpiKcalSub").textContent = "de "+fmt(tot.tk)+" kcal";
+  document.getElementById("kpiProt").textContent = fmt(tot.p,1)+" g";
+  document.getElementById("kpiProtSub").textContent = "de "+fmt(tot.tp,1)+" g";
+  document.getElementById("txtCarb").textContent = fmt(tot.c)+" / "+fmt(tot.tc)+" g";
+  document.getElementById("txtFat").textContent = fmt(tot.g)+" / "+fmt(tot.tg)+" g";
+
+  setBar("barKcal", tot.k / Math.max(1,tot.tk));
+  setBar("barProt", tot.p / Math.max(1,tot.tp));
+  setBar("barCarb", tot.c / Math.max(1,tot.tc));
+  setBar("barFat", tot.g / Math.max(1,tot.tg));
+
+  var totalIt=0, doneIt=0;
+  for(var m=0;m<meals.length;m++){
+    for(var n=0;n<meals[m].items.length;n++){
+      totalIt++;
+      if(log.checked && log.checked[meals[m].items[n].id]) doneIt++;
+    }
+  }
+  document.getElementById("pctDoneTxt").textContent = doneIt+"/"+totalIt+" itens ("+(totalIt?Math.round(doneIt/totalIt*100):0)+"%)";
+  var btnAll = document.getElementById("btnMarkAll");
+  btnAll.textContent = (totalIt>0 && doneIt===totalIt) ? "Desmarcar tudo" : "Marcar tudo";
+
+  var water = log.water || 0;
+  document.getElementById("txtWater").textContent = fmt(water,1)+" L";
+  var wb = document.getElementById("waterGoalBadge");
+  wb.textContent = water >= 5 ? "Meta 5L+ ✓" : "Meta 5L+";
+  wb.className = "badge small " + (water>=5 ? "b-green" : "b-teal");
+
+  var btnW = document.getElementById("btnWorkoutDone");
+  btnW.textContent = log.workoutDone ? "Treino: Feito ✓" : "Treino: Pendente";
+  btnW.style.borderColor = log.workoutDone ? "var(--green)" : "var(--border)";
+  btnW.style.color = log.workoutDone ? "var(--green)" : "var(--text)";
+
+  var html = "";
+  for(var a=0;a<meals.length;a++){
+    var meal = meals[a];
+    var mk=0, mp=0;
+    for(var b=0;b<meal.items.length;b++){mk+=meal.items[b].k; mp+=meal.items[b].p;}
+    html += '<div class="meal-card"><div class="meal-hdr"><div><div class="title">'+escHtml(meal.title)+'</div><div class="meta">'+escHtml(meal.note||"")+'</div></div><div class="meta" style="text-align:right;"><b>'+fmt(mk)+' kcal</b><br>'+fmt(mp,1)+' g P</div></div>';
+    if(meal.items.length===0){
+      html += '<div class="muted small" style="padding:10px 12px;">Lance sua refeição livre no bloco Extras abaixo.</div>';
+    }else{
+      for(var c=0;c<meal.items.length;c++){
+        var it = meal.items[c];
+        var done = !!(log.checked && log.checked[it.id]);
+        html += '<div class="chk-item'+(done?" done":"")+'" data-meal-item="'+escHtml(it.id)+'">';
+        html += '<div class="chk-box">'+(done?"&#10003;":"")+'</div>';
+        html += '<div class="item-body"><div class="item-name">'+(it.grams?it.grams+" g ":"")+escHtml(it.name)+'</div>';
+        html += '<div class="item-sub">'+(it.label?escHtml(it.label)+" • ":"")+'P '+fmt(it.p,1)+'g | C '+fmt(it.c,1)+'g | G '+fmt(it.g,1)+'g</div></div>';
+        html += '<div class="item-kcal">'+(it.k?fmt(it.k)+" kcal":"0 kcal")+'</div></div>';
+      }
+    }
+    html += '</div>';
+  }
+  document.getElementById("mealsContainer").innerHTML = html;
+
+  var exs = log.extras || [];
+  var exSum = 0;
+  var exHtml = "";
+  for(var x=0;x<exs.length;x++){
+    exSum += Number(exs[x].k)||0;
+    exHtml += '<div class="list-row"><div><div style="font-weight:600;font-size:13px;">'+escHtml(exs[x].n)+'</div><div class="small muted">'+fmt(exs[x].k)+' kcal'+(exs[x].p?' • '+fmt(exs[x].p)+'g P':'')+'</div></div><button type="button" class="btn danger sm" data-del-extra="'+x+'">&times;</button></div>';
+  }
+  document.getElementById("extrasTotalTxt").textContent = (exSum>=0?"+":"")+fmt(exSum)+" kcal";
+  document.getElementById("extrasList").innerHTML = exHtml || '<div class="muted small">Nenhum extra lançado hoje.</div>';
+}
+
+// ==================== TREINO ====================
+var timerSec=90, timerLeft=90, timerInt=null;
+function fmtTimer(s){return pad2(Math.floor(s/60))+":"+pad2(s%60);}
+function beep(){
+  try{
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    var ctx = new AC();
+    var o = ctx.createOscillator();
+    var g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.frequency.value = 880;
+    g.gain.setValueAtTime(0.15, ctx.currentTime);
+    o.start(); o.stop(ctx.currentTime + 0.25);
+  }catch(e){}
+}
+function resetTimer(){
+  if(timerInt){clearInterval(timerInt);timerInt=null;}
+  timerLeft = timerSec;
+  document.getElementById("timerDisplay").textContent = fmtTimer(timerLeft);
+  document.getElementById("btnTimerToggle").textContent = "Iniciar";
+}
+function toggleTimer(){
+  var btn = document.getElementById("btnTimerToggle");
+  if(timerInt){clearInterval(timerInt);timerInt=null;btn.textContent="Retomar";return;}
+  if(timerLeft<=0) timerLeft = timerSec;
+  btn.textContent = "Pausar";
+  timerInt = setInterval(function(){
+    timerLeft--;
+    document.getElementById("timerDisplay").textContent = fmtTimer(Math.max(0,timerLeft));
+    if(timerLeft<=0){
+      clearInterval(timerInt);timerInt=null;btn.textContent="Iniciar";beep();toast("Descanso finalizado!");
+    }
+  },1000);
+}
+
+function renderWorkoutTab(){
+  var ph = "";
+  for(var i=0;i<WORKOUTS_ORDER.length;i++){
+    var d = WORKOUTS_ORDER[i];
+    var sh = d.split("•")[0].trim();
+    ph += '<button type="button" class="pill'+(d===state.activeWorkoutDay?" active":"")+'" data-wday="'+escHtml(d)+'">'+escHtml(sh)+'</button>';
+  }
+  document.getElementById("workoutDayPills").innerHTML = ph;
+
+  var day = state.activeWorkoutDay;
+  var exs = WORKOUTS_DAYS[day] || [];
+  var checks = state.workoutChecks[day] || {};
+  var doneCount = 0;
+  var eh = "";
+  for(var j=0;j<exs.length;j++){
+    var ex = exs[j];
+    var id = day+"_"+j;
+    var isDone = !!checks[j];
+    if(isDone) doneCount++;
+    var lv = state.loads[id] || "";
+    eh += '<div class="ex-item'+(isDone?" done":"")+'"><div class="ex-top">';
+    eh += '<div class="chk-box" data-ex-idx="'+j+'" style="margin-top:2px;'+(isDone?"background:var(--green);border-color:var(--green);":"")+'">'+(isDone?"&#10003;":"")+'</div>';
+    eh += '<div style="flex:1;min-width:0;cursor:pointer;" data-ex-idx="'+j+'"><div style="font-weight:700;font-size:13px;">'+escHtml(ex.ex)+'</div><div class="small muted">'+escHtml(ex.bloco)+' • <b>'+escHtml(ex.s)+'x</b> '+escHtml(ex.reps)+' • Desc.: '+escHtml(ex.rest)+'</div><div class="small muted">'+escHtml(ex.dica||"")+'</div></div>';
+    eh += '<input class="ex-load" type="text" placeholder="kg" data-load-id="'+escHtml(id)+'" value="'+escHtml(lv)+'">';
+    eh += '</div></div>';
+  }
+  document.getElementById("workoutDayTitle").textContent = day;
+  document.getElementById("workoutDayProgress").textContent = doneCount+"/"+exs.length+" exercícios concluídos";
+  document.getElementById("workoutExercises").innerHTML = eh;
+}
+
+// ==================== FDS ====================
+function updateFDS(){
+  var ch = Number(document.getElementById("rangeChurr").value) || 1300;
+  var lb = Number(document.getElementById("rangeLanche").value) || 1250;
+  document.getElementById("valChurr").textContent = fmt(ch)+" kcal";
+  document.getElementById("valLanche").textContent = fmt(lb)+" kcal";
+  var GET = 3084;
+  var base5 = 12389;
+  var wknd = 2728 + ch + lb;
+  var rows = [
+    ["Manter Igual (5 dias)", base5 + wknd],
+    ["Reduzir Arroz (-100g/dia × 5)", base5 - 640 + wknd],
+    ["Reduzir Choc (-20g/dia × 5)", base5 - 598 + wknd]
+  ];
+  var html = "";
+  for(var i=0;i<rows.length;i++){
+    var lbl = rows[i][0], tot = rows[i][1];
+    var avg = tot / 7;
+    var def = GET - avg;
+    var loss = def * 7 / 7700;
+    var cls = def>=400?"b-green":(def>=250?"b-amber":"b-red");
+    var st = def>=400?"Ótimo":(def>=250?"Lento":"Trava");
+    html += '<tr><td><b>'+escHtml(lbl)+'</b></td><td>'+fmt(avg)+'</td><td>'+fmt(def)+'</td><td>'+fmt(loss,2)+' kg</td><td><span class="badge '+cls+'">'+st+'</span></td></tr>';
+  }
+  document.getElementById("fdsTableBody").innerHTML = html;
+}
+
+// ==================== CREPIOCA & TROCAS ====================
+function renderCrepiocaCards(){
+  var html = "";
+  for(var i=0;i<CREPIOCA_RECIPES.length;i++){
+    var r = CREPIOCA_RECIPES[i];
+    var m = calcMacros(SNACKS[r.key].items);
+    html += '<div class="card"><div class="card-title"><span>'+escHtml(r.title)+'</span><span class="badge b-teal">'+escHtml(r.badge)+'</span></div>';
+    html += '<div style="font-size:13px;font-weight:600;margin-bottom:6px;">'+escHtml(r.ing)+'</div>';
+    html += '<div class="grid4" style="margin-bottom:8px;">';
+    html += '<div class="kpi-box"><div class="lbl">kcal</div><div class="val" style="font-size:15px;">'+fmt(m.k)+'</div></div>';
+    html += '<div class="kpi-box"><div class="lbl">Prot</div><div class="val" style="font-size:15px;color:#38bdf8;">'+fmt(m.p,1)+'g</div></div>';
+    html += '<div class="kpi-box"><div class="lbl">Carb</div><div class="val" style="font-size:15px;color:#f59e0b;">'+fmt(m.c,1)+'g</div></div>';
+    html += '<div class="kpi-box"><div class="lbl">Gord</div><div class="val" style="font-size:15px;color:#a78bfa;">'+fmt(m.g,1)+'g</div></div>';
+    html += '</div><div class="row between wrap" style="gap:6px;"><span class="small muted">'+escHtml(r.adj)+'</span><button type="button" class="btn sec sm" data-use-snack="'+escHtml(r.key)+'">Usar hoje (16h)</button></div></div>';
+  }
+  document.getElementById("crepiocaCards").innerHTML = html;
+}
+function updateSpreadCalc(){
+  var nm = document.getElementById("selSpread").value;
+  var g = Math.max(0, Number(document.getElementById("numSpreadG").value)||0);
+  var f = findFood(nm);
+  document.getElementById("spreadResult").innerHTML =
+    '<div class="kpi-box"><div class="lbl">kcal</div><div class="val" style="font-size:15px;">'+fmt(f.k*g/100,1)+'</div></div>'+
+    '<div class="kpi-box"><div class="lbl">Prot</div><div class="val" style="font-size:15px;">'+fmt(f.p*g/100,1)+'g</div></div>'+
+    '<div class="kpi-box"><div class="lbl">Carb</div><div class="val" style="font-size:15px;">'+fmt(f.c*g/100,1)+'g</div></div>'+
+    '<div class="kpi-box"><div class="lbl">Gord</div><div class="val" style="font-size:15px;">'+fmt(f.g*g/100,1)+'g</div></div>';
+}
+
+var activeSwapCat = "Todas";
+function renderSwapCats(){
+  var cats = ["Todas"];
+  for(var i=0;i<SWAPS_DATA.length;i++){
+    if(cats.indexOf(SWAPS_DATA[i].cat)===-1) cats.push(SWAPS_DATA[i].cat);
+  }
+  var html = "";
+  for(var j=0;j<cats.length;j++){
+    var c = cats[j];
+    html += '<button type="button" class="pill'+(c===activeSwapCat?" active":"")+'" data-swapcat="'+escHtml(c)+'">'+escHtml(c)+'</button>';
+  }
+  document.getElementById("swapCatPills").innerHTML = html;
+}
+function renderSwaps(){
+  var q = (document.getElementById("swapSearch").value || "").toLowerCase();
+  var html = "";
+  var count = 0;
+  for(var i=0;i<SWAPS_DATA.length;i++){
+    var s = SWAPS_DATA[i];
+    if(activeSwapCat!=="Todas" && s.cat!==activeSwapCat) continue;
+    var hay = (s.base+" "+s.alt+" "+s.cat+" "+s.obs).toLowerCase();
+    if(q && hay.indexOf(q)===-1) continue;
+    count++;
+    html += '<div style="padding:10px 12px;border-bottom:1px solid var(--border);"><div class="row between"><span class="badge b-teal">'+escHtml(s.cat)+'</span><span class="small muted">'+fmt(s.k)+' kcal • '+escHtml(s.p)+'</span></div><div style="margin-top:4px;font-size:13px;"><b>'+escHtml(s.base)+'</b> ('+escHtml(s.qb)+') &rarr; <span style="color:var(--accent);font-weight:700;">'+escHtml(s.alt)+'</span> ('+escHtml(s.qa)+')</div><div class="small muted">'+escHtml(s.obs)+'</div></div>';
+  }
+  document.getElementById("swapsList").innerHTML = count?html:'<div class="muted" style="padding:14px;text-align:center;">Nenhuma troca encontrada.</div>';
+}
+
+// ==================== ALIMENTOS ====================
+function populateFoodSelect(){
+  var sel = document.getElementById("calcFoodSel");
+  var prev = sel.value;
+  var all = getAllFoods();
+  var html = "";
+  for(var i=0;i<all.length;i++){
+    var f = all[i];
+    html += '<option value="'+escHtml(f.n)+'">'+escHtml(f.n)+' ('+fmt(f.k)+' kcal/100g)</option>';
+  }
+  sel.innerHTML = html;
+  if(prev) sel.value = prev;
+
+  var cf = state.customFoods || [];
+  var ch = "";
+  for(var j=0;j<cf.length;j++){
+    ch += '<div class="list-row"><div><b>'+escHtml(cf[j].n)+'</b> <span class="small muted">('+fmt(cf[j].k)+' kcal | P '+cf[j].p+' | C '+cf[j].c+' | G '+cf[j].g+')</span></div><button type="button" class="btn danger sm" data-del-cf="'+j+'">&times;</button></div>';
+  }
+  document.getElementById("customFoodsList").innerHTML = ch || '<div class="small muted">Nenhum alimento próprio cadastrado.</div>';
+}
+function renderFoodSearch(){
+  var q = (document.getElementById("foodSearch").value || "").toLowerCase().trim();
+  var box = document.getElementById("foodSearchResults");
+  if(!q){box.style.display="none";return;}
+  var all = getAllFoods();
+  var hits = [];
+  for(var i=0;i<all.length;i++){
+    if((all[i].n+" "+all[i].cat).toLowerCase().indexOf(q)!==-1){
+      hits.push(all[i]);
+      if(hits.length>=16) break;
+    }
+  }
+  box.style.display = "block";
+  var html = "";
+  for(var j=0;j<hits.length;j++){
+    var f = hits[j];
+    html += '<div style="padding:9px 10px;border-bottom:1px solid var(--border);cursor:pointer;display:flex;justify-content:space-between;" data-pick-food="'+escHtml(f.n)+'" data-pick-ref="'+(f.ref||100)+'"><div><b>'+escHtml(f.n)+'</b><div class="small muted">'+escHtml(f.cat)+'</div></div><div class="small" style="text-align:right;"><b>'+fmt(f.k)+'</b> kcal<br><span class="muted">P '+f.p+'g</span></div></div>';
+  }
+  box.innerHTML = hits.length?html:'<div class="small muted" style="padding:10px;">Não encontrado. Cadastre abaixo!</div>';
+}
+function renderCalcCart(){
+  var c = state.calcCart || [];
+  document.getElementById("calcItemsCount").textContent = c.length+(c.length===1?" item":" itens");
+  var html = "";
+  var tk=0,tp=0,tc=0,tg=0;
+  for(var i=0;i<c.length;i++){
+    tk+=c[i].k; tp+=c[i].p; tc+=c[i].c; tg+=c[i].g;
+    html += '<div class="list-row"><div><b>'+c[i].gr+'g '+escHtml(c[i].n)+'</b><div class="small muted">'+fmt(c[i].k)+' kcal • P '+fmt(c[i].p,1)+'g | C '+fmt(c[i].c,1)+'g | G '+fmt(c[i].g,1)+'g</div></div><button type="button" class="btn danger sm" data-del-cart="'+i+'">&times;</button></div>';
+  }
+  document.getElementById("calcCart").innerHTML = html;
+  var row = document.getElementById("calcTotalsRow");
+  if(c.length){
+    row.style.display = "flex";
+    document.getElementById("calcTotalsTxt").innerHTML = '<b>'+fmt(tk)+' kcal</b> ('+fmt(tk/2439*100,1)+'% meta)<br>P '+fmt(tp,1)+'g | C '+fmt(tc,1)+'g | G '+fmt(tg,1)+'g';
+  }else{
+    row.style.display = "none";
+  }
+}
+
+// ==================== EVOLUÇÃO ====================
+function renderProgress(){
+  var today = state.currentDate;
+  var td = computeDayTotals(today);
+  document.getElementById("statToday").textContent = fmt(td.k)+" kcal";
+  document.getElementById("statTodaySub").textContent = fmt(td.p,1)+" g P";
+
+  var sum7=0,cnt7=0,sum30=0,cnt30=0,tr30=0;
+  var pts14 = [];
+  for(var i=29;i>=0;i--){
+    var iso = addDaysISO(today,-i);
+    var dt = computeDayTotals(iso);
+    if(dt.hasData){
+      sum30 += dt.k; cnt30++;
+      if(i<7){sum7 += dt.k; cnt7++;}
+    }
+    if(dt.workoutDone) tr30++;
+    if(i<14) pts14.push({lbl:iso.slice(5),k:dt.hasData?dt.k:0});
+  }
+  document.getElementById("stat7").textContent = cnt7?fmt(sum7/cnt7):"—";
+  document.getElementById("stat7Sub").textContent = cnt7+(cnt7===1?" dia reg.":" dias reg.");
+  document.getElementById("stat30Tot").textContent = cnt30?fmt(sum30):"—";
+  document.getElementById("stat30Sub").textContent = cnt30+" dias reg.";
+  document.getElementById("stat30Avg").textContent = cnt30?fmt(sum30/cnt30):"—";
+  document.getElementById("stat30Train").textContent = tr30+" treinos feitos";
+
+  drawBarChartSVG("chartKcal14",pts14,2500);
+  renderWeighIns();
+}
+function drawBarChartSVG(id,pts,target){
+  var svg = document.getElementById(id);
+  var W=360,H=170,padL=36,padB=24,padT=14,padR=8;
+  var maxVal = Math.max(target*1.2, 2800);
+  for(var m=0;m<pts.length;m++){if(pts[m].k>maxVal) maxVal=pts[m].k;}
+  var cw = (W-padL-padR)/pts.length;
+  var yOf = function(v){return padT+(H-padT-padB)*(1-v/maxVal);};
+  var out = '<line x1="'+padL+'" y1="'+yOf(target)+'" x2="'+(W-padR)+'" y2="'+yOf(target)+'" stroke="#f59e0b" stroke-dasharray="4 3" stroke-width="1.2"/>';
+  out += '<text x="'+(padL-3)+'" y="'+(yOf(target)+3)+'" fill="#f59e0b" font-size="9" text-anchor="end">2.5k</text>';
+  for(var i=0;i<pts.length;i++){
+    var x = padL + i*cw + 2;
+    var bw = Math.max(4, cw - 4);
+    var h = (H-padT-padB)*(pts[i].k/maxVal);
+    var y = H - padB - h;
+    var clr = pts[i].k===0?"rgba(148,163,184,.25)":(pts[i].k<=2580?"#14b8a6":"#f43f5e");
+    out += '<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(2,h)+'" rx="2" fill="'+clr+'"/>';
+    if(i%3===0 || i===pts.length-1){
+      out += '<text x="'+(x+bw/2)+'" y="'+(H-8)+'" fill="#94a3b8" font-size="8" text-anchor="middle">'+pts[i].lbl.slice(3)+'/'+pts[i].lbl.slice(0,2)+'</text>';
+    }
+  }
+  svg.innerHTML = out;
+}
+function renderWeighIns(){
+  var arr = state.weighIns || [];
+  var th = "";
+  for(var i=0;i<arr.length;i++){
+    var w = arr[i];
+    th += '<tr><td>'+w.date.slice(8)+'/'+w.date.slice(5,7)+'</td><td><b>'+fmt(w.kg,1)+' kg</b></td><td>'+(w.waist?w.waist+" cm":"—")+'</td><td>'+(w.bench||"—")+'/'+(w.squat||"—")+'/'+(w.rdl||"—")+'</td><td><button type="button" class="btn danger sm" style="padding:2px 7px;min-height:26px;" data-del-w="'+i+'">&times;</button></td></tr>';
+  }
+  document.getElementById("weighTableBody").innerHTML = th;
+  var svg = document.getElementById("chartWeight");
+  if(arr.length<2){
+    svg.innerHTML = '<text x="180" y="75" fill="#94a3b8" font-size="11" text-anchor="middle">Registre 2 ou mais pesagens para ver a linha de evolução.</text>';
+    return;
+  }
+  var W=360,H=150,padL=38,padR=14,padT=16,padB=24;
+  var minK=arr[0].kg, maxK=arr[0].kg;
+  for(var j=1;j<arr.length;j++){if(arr[j].kg<minK)minK=arr[j].kg;if(arr[j].kg>maxK)maxK=arr[j].kg;}
+  minK-=0.8; maxK+=0.8;
+  var xOf=function(idx){return padL+(W-padL-padR)*(idx/(arr.length-1));};
+  var yOf=function(val){return padT+(H-padT-padB)*(1-(val-minK)/(maxK-minK));};
+  var path="";
+  for(var p=0;p<arr.length;p++){path+=(p===0?"M":"L")+xOf(p).toFixed(1)+","+yOf(arr[p].kg).toFixed(1)+" ";}
+  var out='<path d="'+path+'" fill="none" stroke="#14b8a6" stroke-width="2.5"/>';
+  for(var c=0;c<arr.length;c++){
+    out+='<circle cx="'+xOf(c)+'" cy="'+yOf(arr[c].kg)+'" r="3.5" fill="#14b8a6"/>';
+    out+='<text x="'+xOf(c)+'" y="'+(yOf(arr[c].kg)-7)+'" fill="#94a3b8" font-size="9" text-anchor="middle">'+fmt(arr[c].kg,1)+'</text>';
+    out+='<text x="'+xOf(c)+'" y="'+(H-7)+'" fill="#94a3b8" font-size="8" text-anchor="middle">'+arr[c].date.slice(8)+'/'+arr[c].date.slice(5,7)+'</text>';
+  }
+  svg.innerHTML = out;
+}
+
+function switchTab(t){
+  var tabs = document.querySelectorAll(".tab");
+  for(var i=0;i<tabs.length;i++) tabs[i].classList.remove("active");
+  var target = document.getElementById("tab-"+t);
+  if(target) target.classList.add("active");
+  var btns = document.querySelectorAll("#bottomNav button");
+  for(var j=0;j<btns.length;j++){
+    btns[j].classList.toggle("active", btns[j].getAttribute("data-tab")===t);
+  }
+  if(t==="progresso") renderProgress();
+  if(t==="fds") updateFDS();
+  window.scrollTo(0,0);
+}
+
+// ==================== EVENT DELEGATION & BINDINGS ====================
+function bindEvents(){
+  document.getElementById("btnTheme").addEventListener("click", function(){
+    state.theme = state.theme==="dark" ? "light" : "dark";
+    document.body.classList.toggle("light", state.theme==="light");
+    saveState();
+  });
+
+  document.getElementById("bottomNav").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-tab]");
+    if(btn) switchTab(btn.getAttribute("data-tab"));
+  });
+
+  document.getElementById("btnPrevDay").addEventListener("click", function(){
+    state.currentDate = addDaysISO(state.currentDate, -1); saveState(); renderHoje();
+  });
+  document.getElementById("btnNextDay").addEventListener("click", function(){
+    state.currentDate = addDaysISO(state.currentDate, 1); saveState(); renderHoje();
+  });
+  document.getElementById("btnToday").addEventListener("click", function(){
+    state.currentDate = todayISO(); saveState(); renderHoje();
+  });
+  document.getElementById("datePicker").addEventListener("change", function(){
+    if(this.value){state.currentDate=this.value; saveState(); renderHoje();}
+  });
+
+  document.getElementById("segCrono").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-val]");
+    if(!btn) return;
+    getDayLog(state.currentDate).crono = btn.getAttribute("data-val");
+    saveState(); renderHoje();
+  });
+  document.getElementById("pillsDayType").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-val]");
+    if(!btn) return;
+    getDayLog(state.currentDate).dayType = btn.getAttribute("data-val");
+    saveState(); renderHoje();
+  });
+  document.getElementById("snackSelect").addEventListener("change", function(){
+    var log = getDayLog(state.currentDate);
+    log.snackKey = this.value;
+    log.crono = "A";
+    saveState(); renderHoje(); toast("Lanche 16h atualizado!");
+  });
+
+  document.getElementById("btnWaterMinus").addEventListener("click", function(){
+    var log = getDayLog(state.currentDate);
+    log.water = Math.max(0, Math.round(((log.water||0)-0.5)*10)/10);
+    saveState(); renderHoje();
+  });
+  document.getElementById("btnWaterPlus").addEventListener("click", function(){
+    var log = getDayLog(state.currentDate);
+    log.water = Math.min(8, Math.round(((log.water||0)+0.5)*10)/10);
+    saveState(); renderHoje();
+  });
+  document.getElementById("btnWorkoutDone").addEventListener("click", function(){
+    var log = getDayLog(state.currentDate);
+    log.workoutDone = !log.workoutDone;
+    saveState(); renderHoje(); toast(log.workoutDone?"Treino concluído!":"Treino pendente");
+  });
+  document.getElementById("btnMarkAll").addEventListener("click", function(){
+    var log = getDayLog(state.currentDate);
+    var meals = buildMeals(log);
+    var ids = [];
+    for(var i=0;i<meals.length;i++) for(var j=0;j<meals[i].items.length;j++) ids.push(meals[i].items[j].id);
+    var allDone = ids.length>0;
+    for(var k=0;k<ids.length;k++) if(!log.checked[ids[k]]){allDone=false;break;}
+    for(var m=0;m<ids.length;m++) log.checked[ids[m]] = !allDone;
+    saveState(); renderHoje(); toast(allDone?"Desmarcado!":"Tudo marcado!");
+  });
+
+  document.getElementById("mealsContainer").addEventListener("click", function(e){
+    var el = e.target.closest("[data-meal-item]");
+    if(!el) return;
+    var id = el.getAttribute("data-meal-item");
+    var log = getDayLog(state.currentDate);
+    log.checked[id] = !log.checked[id];
+    saveState(); renderHoje();
+  });
+
+  document.getElementById("btnAddExtra").addEventListener("click", function(){
+    var nm = document.getElementById("extraName").value.trim() || "Extra / Livre";
+    var kv = parseFloat(document.getElementById("extraKcal").value);
+    if(!kv || isNaN(kv)){toast("Informe as kcal");return;}
+    getDayLog(state.currentDate).extras.push({n:nm,k:kv,p:0,c:0,g:0});
+    document.getElementById("extraName").value="";
+    document.getElementById("extraKcal").value="";
+    saveState(); renderHoje(); toast("Extra adicionado!");
+  });
+  document.getElementById("quickExtraPills").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-name]");
+    if(!btn) return;
+    var nm = btn.getAttribute("data-name");
+    getDayLog(state.currentDate).extras.push({
+      n:nm, k:Number(btn.getAttribute("data-k")), p:Number(btn.getAttribute("data-p")),
+      c:Number(btn.getAttribute("data-c")), g:Number(btn.getAttribute("data-g"))
+    });
+    saveState(); renderHoje(); toast(nm+" lançado!");
+  });
+  document.getElementById("extrasList").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-del-extra]");
+    if(!btn) return;
+    getDayLog(state.currentDate).extras.splice(Number(btn.getAttribute("data-del-extra")),1);
+    saveState(); renderHoje();
+  });
+
+  // Treino
+  var tPresets = document.querySelectorAll(".timer-preset");
+  for(var tp=0;tp<tPresets.length;tp++){
+    tPresets[tp].addEventListener("click", function(){
+      timerSec = Number(this.getAttribute("data-sec")); resetTimer(); toggleTimer();
+    });
+  }
+  document.getElementById("btnTimerToggle").addEventListener("click", toggleTimer);
+  document.getElementById("btnTimerReset").addEventListener("click", resetTimer);
+  document.getElementById("btnClearWorkout").addEventListener("click", function(){
+    state.workoutChecks[state.activeWorkoutDay] = {}; saveState(); renderWorkoutTab();
+  });
+  document.getElementById("workoutDayPills").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-wday]");
+    if(!btn) return;
+    state.activeWorkoutDay = btn.getAttribute("data-wday"); saveState(); renderWorkoutTab();
+  });
+  document.getElementById("workoutExercises").addEventListener("click", function(e){
+    var el = e.target.closest("[data-ex-idx]");
+    if(!el) return;
+    var idx = Number(el.getAttribute("data-ex-idx"));
+    var d = state.activeWorkoutDay;
+    if(!state.workoutChecks[d]) state.workoutChecks[d] = {};
+    state.workoutChecks[d][idx] = !state.workoutChecks[d][idx];
+    saveState(); renderWorkoutTab();
+  });
+  document.getElementById("workoutExercises").addEventListener("change", function(e){
+    if(e.target.getAttribute("data-load-id")){
+      state.loads[e.target.getAttribute("data-load-id")] = e.target.value;
+      saveState();
+    }
+  });
+
+  // FDS
+  document.getElementById("rangeChurr").addEventListener("input", updateFDS);
+  document.getElementById("rangeLanche").addEventListener("input", updateFDS);
+  var fPresets = document.querySelectorAll(".fds-preset");
+  for(var fp=0;fp<fPresets.length;fp++){
+    fPresets[fp].addEventListener("click", function(){
+      if(this.getAttribute("data-ch")) document.getElementById("rangeChurr").value = this.getAttribute("data-ch");
+      if(this.getAttribute("data-lb")) document.getElementById("rangeLanche").value = this.getAttribute("data-lb");
+      updateFDS();
+    });
+  }
+
+  // Crepioca & Trocas
+  document.getElementById("segTrocasView").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-v]");
+    if(!btn) return;
+    var v = btn.getAttribute("data-v");
+    var allB = document.querySelectorAll("#segTrocasView button");
+    for(var i=0;i<allB.length;i++) allB[i].classList.toggle("active", allB[i]===btn);
+    document.getElementById("viewCrepioca").style.display = v==="crepioca"?"block":"none";
+    document.getElementById("viewTrocas").style.display = v==="trocas"?"block":"none";
+  });
+  document.getElementById("crepiocaCards").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-use-snack]");
+    if(!btn) return;
+    var log = getDayLog(state.currentDate);
+    log.crono = "A";
+    log.snackKey = btn.getAttribute("data-use-snack");
+    saveState(); renderHoje(); switchTab("hoje"); toast("Crepioca aplicada no Cronograma A!");
+  });
+  document.getElementById("selSpread").addEventListener("change", updateSpreadCalc);
+  document.getElementById("numSpreadG").addEventListener("input", updateSpreadCalc);
+  document.getElementById("swapSearch").addEventListener("input", renderSwaps);
+  document.getElementById("swapCatPills").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-swapcat]");
+    if(!btn) return;
+    activeSwapCat = btn.getAttribute("data-swapcat");
+    renderSwapCats(); renderSwaps();
+  });
+
+  // Alimentos
+  document.getElementById("foodSearch").addEventListener("input", renderFoodSearch);
+  document.getElementById("foodSearchResults").addEventListener("click", function(e){
+    var el = e.target.closest("[data-pick-food]");
+    if(!el) return;
+    var nm = el.getAttribute("data-pick-food");
+    document.getElementById("calcFoodSel").value = nm;
+    document.getElementById("calcFoodGrams").value = el.getAttribute("data-pick-ref") || 100;
+    document.getElementById("foodSearchResults").style.display = "none";
+    document.getElementById("foodSearch").value = nm;
+  });
+  document.getElementById("btnAddCalcItem").addEventListener("click", function(){
+    var nm = document.getElementById("calcFoodSel").value;
+    var g = Math.max(1, Number(document.getElementById("calcFoodGrams").value)||0);
+    if(!nm || !g) return;
+    var f = findFood(nm);
+    state.calcCart.push({n:nm,gr:g,k:f.k*g/100,p:f.p*g/100,c:f.c*g/100,g:f.g*g/100});
+    saveState(); renderCalcCart();
+  });
+  document.getElementById("calcCart").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-del-cart]");
+    if(!btn) return;
+    state.calcCart.splice(Number(btn.getAttribute("data-del-cart")),1);
+    saveState(); renderCalcCart();
+  });
+  document.getElementById("btnClearCart").addEventListener("click", function(){
+    state.calcCart = []; saveState(); renderCalcCart();
+  });
+  document.getElementById("btnSendCart").addEventListener("click", function(){
+    if(!state.calcCart.length) return;
+    var tk=0,tp=0,tc=0,tg=0,labels=[];
+    for(var i=0;i<state.calcCart.length;i++){
+      var x=state.calcCart[i]; tk+=x.k; tp+=x.p; tc+=x.c; tg+=x.g; labels.push(x.gr+"g "+x.n);
+    }
+    getDayLog(state.currentDate).extras.push({
+      n:labels.join(" + ").slice(0,60), k:Math.round(tk), p:Math.round(tp*10)/10, c:Math.round(tc*10)/10, g:Math.round(tg*10)/10
+    });
+    state.calcCart=[]; saveState(); renderCalcCart(); renderHoje(); switchTab("hoje"); toast("Lançado em Extras de Hoje!");
+  });
+  document.getElementById("btnSaveCustomFood").addEventListener("click", function(){
+    var n = document.getElementById("newFoodName").value.trim();
+    var k = parseFloat(document.getElementById("newFoodK").value);
+    if(!n || isNaN(k)){toast("Informe nome e kcal/100g");return;}
+    state.customFoods.push({
+      n:n, cat:document.getElementById("newFoodCat").value, k:k,
+      p:parseFloat(document.getElementById("newFoodP").value)||0,
+      c:parseFloat(document.getElementById("newFoodC").value)||0,
+      g:parseFloat(document.getElementById("newFoodG").value)||0, ref:100
+    });
+    document.getElementById("newFoodName").value="";
+    document.getElementById("newFoodK").value="";
+    document.getElementById("newFoodP").value="";
+    document.getElementById("newFoodC").value="";
+    document.getElementById("newFoodG").value="";
+    saveState(); populateFoodSelect(); toast("Alimento cadastrado!");
+  });
+  document.getElementById("customFoodsList").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-del-cf]");
+    if(!btn) return;
+    state.customFoods.splice(Number(btn.getAttribute("data-del-cf")),1);
+    saveState(); populateFoodSelect();
+  });
+
+  // Evolução & Backup
+  document.getElementById("btnAddWeighIn").addEventListener("click", function(){
+    var date = document.getElementById("wDate").value || todayISO();
+    var kg = parseFloat(document.getElementById("wKg").value);
+    if(!kg || isNaN(kg)){toast("Informe o peso (kg)");return;}
+    var next = [];
+    for(var i=0;i<(state.weighIns||[]).length;i++){
+      if(state.weighIns[i].date!==date) next.push(state.weighIns[i]);
+    }
+    next.push({
+      date:date, kg:kg,
+      waist:document.getElementById("wWaist").value||"",
+      bench:document.getElementById("wBench").value||"",
+      squat:document.getElementById("wSquat").value||"",
+      rdl:document.getElementById("wRdl").value||""
+    });
+    next.sort(function(a,b){return a.date.localeCompare(b.date);});
+    state.weighIns = next;
+    document.getElementById("wKg").value="";
+    saveState(); renderWeighIns(); toast("Evolução registrada!");
+  });
+  document.getElementById("weighTableBody").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-del-w]");
+    if(!btn) return;
+    state.weighIns.splice(Number(btn.getAttribute("data-del-w")),1);
+    saveState(); renderWeighIns();
+  });
+  document.getElementById("btnExportJSON").addEventListener("click", function(){
+    var blob = new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "MarcoFit_Backup_"+todayISO()+".json";
+    a.click();
+  });
+  document.getElementById("btnExportCSV").addEventListener("click", function(){
+    var lines = ["Data;Cronograma;Tipo;Lanche;Kcal;Prot_g;Carb_g;Gord_g;Agua_L;Treino_Feito"];
+    var keys = Object.keys(state.logs).sort();
+    for(var i=0;i<keys.length;i++){
+      var iso = keys[i], lg = state.logs[iso], t = computeDayTotals(iso);
+      lines.push([iso,lg.crono,lg.dayType,lg.snackKey,Math.round(t.k),t.p.toFixed(1),t.c.toFixed(1),t.g.toFixed(1),lg.water||0,lg.workoutDone?"Sim":"Nao"].join(";"));
+    }
+    var blob = new Blob([lines.join("\n")],{type:"text/csv;charset=utf-8;"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "MarcoFit_Diario_"+todayISO()+".csv";
+    a.click();
+  });
+  document.getElementById("inputImportJSON").addEventListener("change", function(ev){
+    var f = ev.target.files[0]; if(!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      try{
+        var parsed = JSON.parse(rd.result);
+        var def = makeDefaultState();
+        for(var k in def){if(parsed[k]===undefined) parsed[k]=def[k];}
+        state = parsed; saveState(); initAll(); toast("Backup restaurado!");
+      }catch(e){toast("Arquivo inválido");}
+    };
+    rd.readAsText(f);
+  });
+}
+
+function initAll(){
+  document.body.classList.toggle("light", state.theme==="light");
+  document.getElementById("wDate").value = todayISO();
+  renderHoje();
+  renderWorkoutTab();
+  updateFDS();
+  renderCrepiocaCards();
+  updateSpreadCalc();
+  renderSwapCats();
+  renderSwaps();
+  populateFoodSelect();
+  renderCalcCart();
+}
+
+bindEvents();
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", initAll);
+}else{
+  initAll();
+}
+})();
+</script>
+</body>
+</html>
